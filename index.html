@@ -295,7 +295,10 @@
 
         #skills { padding-bottom: 3rem; scroll-margin-top: 90px; }
         #skill-panel { position: sticky; top: var(--pin, 96px);  }
-        #skill-grid {
+        #skill-grid { display: grid; }
+        .skill-stack[inert] { visibility: hidden; }
+        .skill-stack {
+            grid-area: 1 / 1;
             display: grid;
             grid-template-columns: repeat(6, minmax(0, 1fr));
             gap: 18px 8px;
@@ -316,15 +319,22 @@
             transition: transform 180ms ease;
         }
         .skill-tile:is(:hover,:focus-visible) :is(img,svg) { transform: scale(1.18); }
-        #skill-inspector { height: 148px; overflow: auto; }
+        #skill-inspector { min-height: 148px; }
+        @media (max-width: 1023px) {
+            #skill-inspector { gap: 6px; min-height: 212px; }
+            #inspector-icon { width: 42px; height: 42px; padding: 6px; }
+            #skill-inspector .glass-btn { padding: 0; border: 0; background: none; box-shadow: none; }
+            #skill-inspector .glass-btn:not(:last-child)::after { content: " ·"; }
+            #inspector-projects, #inspector-certs { gap: 0 4px; }
+        }
         @media(max-width: 1023px) {
-            #skill-grid { grid-template-columns: repeat(4,minmax(0,1fr)); min-height: 310px; }
+            .skill-stack { grid-template-columns: repeat(4,minmax(0,1fr)); min-height: 310px; }
             .skill-tile { font-size: 12px; line-height: 14px; gap: 4px; }
             .skill-tile img, .skill-tile svg { width: 32px; height: 32px; }
-            #skill-grid { grid-auto-rows: 64px; }
+            .skill-stack { grid-auto-rows: 64px; }
         }
         @media(max-width: 480px) {
-            #skill-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px 4px; min-height: 424px; }
+            .skill-stack { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px 4px; min-height: 424px; }
         }
 
         /* Part-by-Part Vertical Scroll Reveal */
@@ -394,7 +404,7 @@
         }
 
         /* Nested controls share the blur of their containing panel. */
-        body .liquid-glass-container :is(.glass-surface, button, .glass-btn, .glass-btn-primary),
+        body .liquid-glass-container :is(.glass-surface, button, .glass-btn, .glass-btn-primary, .flow-node, .flow-banner),
         body > header :is(.glass-btn, .glass-btn-primary) {
             -webkit-backdrop-filter: none;
             backdrop-filter: none;
@@ -427,7 +437,7 @@
         .deck-track::after {
             content: "";
             display: block;
-            height: calc(var(--steps) * clamp(200px, 38svh, 400px));
+            height: calc(var(--steps) * clamp(145px, 27svh, 280px));
         }
 
         @media (max-width: 767px) {
@@ -458,7 +468,6 @@
             }
             .cert-heading h2 { text-wrap: balance; }
             #cert-counter { padding-left: 0; white-space: nowrap; }
-            #project-deck-stage, #cert-stage { touch-action: pan-y pinch-zoom; }
         }
 
         .page-wave {
@@ -469,13 +478,12 @@
             pointer-events: none;
         }
 
-        .page-wave::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: var(--wave) center / 100% 100% no-repeat;
+        .page-wave canvas {
+            width: 100%;
+            height: 100%;
+            will-change: transform;
             mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
-            transform: translate3d(var(--wave-x, -38%), var(--wave-y, 0%), 0);
+            transform: translate3d(-38%, 0, 0);
         }
 
         /* Shared grid cells keep the deck steady as the active card changes. */
@@ -484,7 +492,7 @@
             grid-template-columns: minmax(0, 1fr);
             isolation: isolate;
             overflow: clip;
-            touch-action: pan-y;
+            touch-action: pan-y pinch-zoom;
             cursor: grab;
             border-radius: 24px;
             box-shadow: 0 8px 24px #35456312;
@@ -624,7 +632,6 @@
         }
 
         :where(.project-card) :is(.flow-node, .flow-banner) {
-            --glass-blur: 6px;
             border-radius: 16px;
             align-items: center;
             padding: 11px 16px;
@@ -957,9 +964,19 @@
             }
         }
 
-        @media(prefers-reduced-motion:reduce) {
-            .wave i {
-                animation: none
+        @keyframes wave-scroll {
+            0% { transform: translate3d(-38%, 0, 0); }
+            33.333% { transform: translate3d(0, 11.333%, 0); }
+            66.667% { transform: translate3d(38%, 22.667%, 0); }
+            100% { transform: translate3d(0, 34%, 0); }
+        }
+
+        @supports (animation-timeline: scroll(root)) {
+            @media (prefers-reduced-motion: no-preference) {
+                .page-wave canvas {
+                    animation: wave-scroll auto linear both;
+                    animation-timeline: scroll(root);
+                }
             }
         }
     </style>
@@ -1082,7 +1099,7 @@
         </section>
 
         <!-- SECTION 2: PROJECTS -->
-        <section id="projects" class="reveal-section max-w-7xl mx-auto px-page-margin py-12">
+        <section id="projects" class="max-w-7xl mx-auto px-page-margin py-12">
             <div id="project-scroll-track" class="relative deck-track">
                 <div class="liquid-glass-container rounded-xl p-6 md:p-10 flex flex-col gap-6">
                     <div class="flex flex-wrap items-end justify-between gap-4">
@@ -1143,7 +1160,7 @@
                     </div>
                 </div>
             </div>
-            <div style="height:75svh" aria-hidden="true"></div>
+            <div style="height:clamp(180px, 40svh, 340px)" aria-hidden="true"></div>
         </section>
 
         <!-- SECTION 4: EXPERIENCE & EDUCATION -->
@@ -1228,7 +1245,7 @@
         </section>
 
         <!-- SECTION 5: SCROLL-DRIVEN CENTERED RIGHT-TO-LEFT CERTIFICATIONS SHOWCASE -->
-        <section id="credentials" class="reveal-section max-w-7xl mx-auto px-page-margin py-12">
+        <section id="credentials" class="max-w-7xl mx-auto px-page-margin py-12">
             <div id="cert-scroll-track" class="relative deck-track">
                 <div
                     class="liquid-glass-container rounded-xl p-6 md:p-8 flex flex-col gap-6 overflow-x-clip">
@@ -1551,7 +1568,10 @@
             return `<img src="${skill.logo}" alt="${skill.name}" class="${sizeClass} object-contain pointer-events-none" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><span style="display:none">${skill.svg}</span>`;
         }
 
+        let inspectedSkill;
         function updateInspector(skill) {
+            if (skill === inspectedSkill) return;
+            inspectedSkill = skill;
             inspectorIcon.innerHTML = renderSkillLogoImg(skill, 'w-10 h-10');
             inspectorTag.textContent = skill.tag;
             inspectorName.textContent = skill.name;
@@ -1565,21 +1585,18 @@
 
         const skillsSection = document.getElementById('skills');
         const skillPanel = document.getElementById('skill-panel');
+        const skillInspector = document.getElementById('skill-inspector');
         const skillGrid = document.getElementById('skill-grid');
         const stackTitle = document.getElementById('stack-title');
         const stacks = [
             SKILLS_DATA.filter(skill => skill.row === 1 || ['PostgreSQL', 'MySQL', 'Docker', 'Git', 'Figma'].includes(skill.name)),
             SKILLS_DATA.filter(skill => skill.row === 2 || ['Python', 'PostgreSQL', 'MySQL', 'Docker', 'Power BI', 'Tableau', 'scikit-learn', 'Git'].includes(skill.name))
         ];
-        let currentStack = -1;
-        let pin = 96;
-        function updateSkills() {
-            const top = skillsSection.getBoundingClientRect().top + (innerWidth < 768 ? 18 : 48);
-            const stack = top < pin - skillsSection.lastElementChild.offsetHeight / 2 ? 1 : 0;
-            if (stack === currentStack) return;
-            currentStack = stack;
-            stackTitle.textContent = stack ? 'Data Engineering Tools' : 'Full-Stack Technologies';
-            skillGrid.replaceChildren(...stacks[stack].map(skill => {
+        // Build both groups once. Their shared grid reserves the taller group's height.
+        const skillGroups = stacks.map(skills => {
+            const group = document.createElement('div');
+            group.className = 'skill-stack';
+            for (const skill of skills) {
                 const tile = document.createElement('button');
                 tile.type = 'button';
                 tile.className = 'skill-tile';
@@ -1588,29 +1605,29 @@
                 for (const event of ['mouseenter', 'focus', 'click']) {
                     tile.addEventListener(event, () => updateInspector(skill));
                 }
-                return tile;
-            }));
+                group.append(tile);
+            }
+            return group;
+        });
+        skillGrid.replaceChildren(...skillGroups);
+        let currentStack = -1;
+        function showSkills(stack) {
+            if (stack === currentStack) return;
+            currentStack = stack;
+            stackTitle.textContent = stack ? 'Data Engineering Tools' : 'Full-Stack Technologies';
+            skillGroups.forEach((group, index) => group.inert = index !== stack);
             updateInspector(stacks[stack][0]);
         }
+        showSkills(0);
+
         const pageHeader = document.querySelector('body > header');
-        function panelTop(panel) {
-            const available = innerHeight - panel.offsetHeight;
+        function panelTop(height) {
+            const available = innerHeight - height;
             if (innerWidth >= 768) return Math.min(96, available - 8);
             const headerHeight = pageHeader.offsetHeight;
             // Center panels below the header. Taller panels scroll until their bottom fits.
             return Math.min((available + headerHeight) / 2, available - 12);
         }
-
-        function sizeSkills() {
-            pin = panelTop(skillPanel);
-            skillPanel.style.setProperty('--pin', pin + 'px');
-            updateSkills();
-        }
-        const skillObserver = new ResizeObserver(sizeSkills);
-        skillObserver.observe(skillPanel);
-        skillObserver.observe(pageHeader);
-        window.addEventListener('resize', sizeSkills);
-        sizeSkills();
 
         function projectNode(area, icon, label, name, detail = '', tags = []) {
             return `<div class="flow-node node-${area}" style="grid-area: ${area}">
@@ -1806,52 +1823,28 @@
         let activeProjectIdx = 0;
 
         function showProjectCard(idx) {
-            if (!visibleProjectCards.length) return;
-            const clamped = Math.max(0, Math.min(visibleProjectCards.length - 1, idx));
-            activeProjectIdx = clamped;
+            visibleProjectCards[activeProjectIdx].inert = true;
+            activeProjectIdx = idx;
+            visibleProjectCards[idx].inert = false;
+        }
 
-            visibleProjectCards.forEach((card, i) => {
-                card.style.display = 'flex';
-                card.inert = i !== activeProjectIdx;
-                const number = card.querySelector('[data-project-number]');
-                if (number) number.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(visibleProjectCards.length).padStart(2, '0');
+        function filterProjects(filter) {
+            visibleProjectCards = allProjectCards.filter(card => {
+                const match = filter === 'all' || card.dataset.category.split(' ').includes(filter);
+                card.inert = true;
+                card.style.display = match ? 'flex' : 'none';
+                return match;
             });
-
-            const nextLabel = visibleProjectCards[activeProjectIdx].querySelector('button span');
-            nextLabel.textContent = activeProjectIdx === visibleProjectCards.length - 1 ? 'Restart' : 'Next project';
+            const count = visibleProjectCards.length;
+            visibleProjectCards.forEach((card, i) => {
+                card.querySelector('[data-project-number]').textContent =
+                    String(i + 1).padStart(2, '0') + ' / ' + String(count).padStart(2, '0');
+                card.querySelector('button span').textContent = i === count - 1 ? 'Restart' : 'Next project';
+            });
+            activeProjectIdx = 0;
+            showProjectCard(0);
+            projectTrack.style.setProperty('--steps', count);
         }
-
-        function sizeDeck(track, count) {
-            const panel = track.firstElementChild;
-            const top = panelTop(panel);
-            track.style.setProperty('--deck-top', top + 'px');
-            track.style.setProperty('--steps', count);
-        }
-
-        function deckRange(track) {
-            const rect = track.getBoundingClientRect();
-            const top = parseFloat(track.style.getPropertyValue('--deck-top'));
-            return {
-                start: scrollY + rect.top - top,
-                distance: rect.height - track.firstElementChild.offsetHeight
-            };
-        }
-
-        function deckIndex(track, count) {
-            const { start, distance } = deckRange(track);
-            if (distance <= 0) return 0;
-            const progress = Math.max(0, (scrollY - start) / distance);
-            return Math.min(count - 1, Math.floor(progress * count));
-        }
-
-        function updateProjectFromScroll() {
-            if (!projectTrack || !visibleProjectCards.length) return;
-            const idx = deckIndex(projectTrack, visibleProjectCards.length);
-            if (idx !== activeProjectIdx) {
-                showProjectCard(idx);
-            }
-        }
-
 
         document.querySelectorAll('.project-filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -1861,64 +1854,61 @@
                 });
                 btn.className = 'project-filter-btn px-4 py-2 rounded-full glass-btn-primary text-light-on-surface font-bold font-label text-label-md';
 
-                visibleProjectCards = [];
-                allProjectCards.forEach(card => {
-                    const match = filter === 'all' || card.dataset.category.includes(filter);
-                    if (match) {
-                        visibleProjectCards.push(card);
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-                sizeDeck(projectTrack, visibleProjectCards.length);
-                showProjectCard(0);
-                const { start } = deckRange(projectTrack);
+                filterProjects(filter);
+                measurePage();
+                const { start } = ranges.get(projectTrack);
                 if (scrollY > start) window.scrollTo({ top: start, behavior: 'instant' });
             });
         });
+        filterProjects('all');
 
-        showProjectCard(0);
-
-        // 5. Scroll-Driven Stacked Certificate Deck (Bottom-Left Stack -> Lift Up-Right Exit)
         const certSlides = Array.from(document.querySelectorAll('.cert-slide'));
         const certCounter = document.getElementById('cert-counter');
         const certTrack = document.getElementById('cert-scroll-track');
         let activeCertIdx = 0;
 
         function showCertSlide(idx) {
-            const clamped = Math.max(0, Math.min(certSlides.length - 1, idx));
-            activeCertIdx = clamped;
-
-            certSlides.forEach((slide, i) => {
-                slide.inert = i !== activeCertIdx;
-            });
-
-            if (certCounter) certCounter.textContent = `${activeCertIdx + 1} / ${certSlides.length}`;
+            certSlides[activeCertIdx].inert = true;
+            activeCertIdx = idx;
+            certSlides[idx].inert = false;
+            certCounter.textContent = `${idx + 1} / ${certSlides.length}`;
         }
+        certTrack.style.setProperty('--steps', certSlides.length);
+        showCertSlide(0);
 
-        window.nextCertSlide = function () {
-            showCertSlide((activeCertIdx + 1) % certSlides.length);
-        };
-
-        function updateCertFromScroll() {
-            if (!certTrack) return;
-            const idx = deckIndex(certTrack, certSlides.length);
-            if (idx !== activeCertIdx) {
-                showCertSlide(idx);
+        // Cache the pin positions so scrolling never needs to measure layout.
+        const ranges = new Map();
+        const tracks = [projectTrack, certTrack];
+        let skillsSwitchY = 0;
+        let pageDistance = 0;
+        function measurePage() {
+            const y = scrollY;
+            const pin = panelTop(skillPanel.offsetHeight);
+            // Longer skill lists may wrap. Keep the switch independent of their height.
+            const inspectorMin = parseFloat(getComputedStyle(skillInspector).minHeight);
+            const switchPin = panelTop(skillPanel.offsetHeight - skillInspector.offsetHeight + inspectorMin);
+            const skillsPadding = parseFloat(getComputedStyle(skillsSection).paddingTop);
+            skillsSwitchY = y + skillsSection.getBoundingClientRect().top + skillsPadding
+                - switchPin + skillsSection.lastElementChild.offsetHeight / 2;
+            pageDistance = document.documentElement.scrollHeight - innerHeight;
+            for (const track of tracks) {
+                const panel = track.firstElementChild;
+                const top = panelTop(panel.offsetHeight);
+                const rect = track.getBoundingClientRect();
+                ranges.set(track, { top, start: y + rect.top - top, distance: rect.height - panel.offsetHeight });
+            }
+            skillPanel.style.setProperty('--pin', pin + 'px');
+            for (const track of tracks) {
+                track.style.setProperty('--deck-top', ranges.get(track).top + 'px');
             }
         }
 
-        showCertSlide(0);
-        function sizeDecks() {
-            sizeDeck(projectTrack, visibleProjectCards.length);
-            sizeDeck(certTrack, certSlides.length);
+        function deckIndex(track, count, y) {
+            const { start, distance } = ranges.get(track);
+            if (distance <= 0) return 0;
+            const progress = Math.max(0, (y - start) / distance);
+            return Math.min(count - 1, Math.floor(progress * count));
         }
-        const deckObserver = new ResizeObserver(sizeDecks);
-        deckObserver.observe(pageHeader);
-        deckObserver.observe(projectTrack.firstElementChild);
-        deckObserver.observe(certTrack.firstElementChild);
-        window.addEventListener('resize', sizeDecks);
-        sizeDecks();
     </script>
 
 
@@ -1937,37 +1927,57 @@
                 l.addColorStop(Math.min(.99, at(top + H * .09)), `rgba(${m},${a})`); l.addColorStop(1, `rgba(${m},0)`);
                 g.fillStyle = l; g.fillRect(s * w + x, y0, 2, bot - y0);
             }
-            document.documentElement.style.setProperty('--wave', `url(${c.toDataURL()})`);
-            const wave = document.querySelector('.page-wave');
+            document.querySelector('.page-wave').append(c);
+            const nativeWave = CSS.supports('animation-timeline: scroll(root)');
             const motion = matchMedia('(prefers-reduced-motion: reduce)');
             let pending = false;
-            function positionWave() {
+            let layoutDirty = true;
+            function renderScroll() {
                 pending = false;
-                updateSkills();
-                updateProjectFromScroll();
-                updateCertFromScroll();
-                const distance = document.documentElement.scrollHeight - innerHeight;
-                const progress = motion.matches || distance <= 0 ? 0 : Math.min(1, Math.max(0, scrollY / distance));
-                const x = -38 * Math.cos(progress * Math.PI * 1.5);
-                wave.style.setProperty('--wave-x', x + '%');
-                wave.style.setProperty('--wave-y', (progress * 34) + '%');
-            }
-            function queueWave() {
-                if (!pending) {
-                    pending = true;
-                    requestAnimationFrame(positionWave);
+                if (layoutDirty) {
+                    measurePage();
+                    layoutDirty = false;
+                }
+                const y = scrollY;
+                const project = deckIndex(projectTrack, visibleProjectCards.length, y);
+                const certificate = deckIndex(certTrack, certSlides.length, y);
+                if (project !== activeProjectIdx) showProjectCard(project);
+                if (certificate !== activeCertIdx) showCertSlide(certificate);
+                showSkills(y >= skillsSwitchY ? 1 : 0);
+
+                if (!nativeWave) {
+                    const progress = motion.matches || pageDistance <= 0 ? 0 : Math.min(1, Math.max(0, y / pageDistance));
+                    const x = -38 * Math.cos(progress * Math.PI * 1.5);
+                    c.style.transform = `translate3d(${x}%, ${progress * 34}%, 0)`;
                 }
             }
-            addEventListener('scroll', queueWave, { passive: true });
-            addEventListener('resize', queueWave);
-            motion.addEventListener('change', queueWave);
-            positionWave();
+
+            function queueScroll() {
+                if (pending) return;
+                pending = true;
+                requestAnimationFrame(renderScroll);
+            }
+
+            function invalidateLayout() {
+                layoutDirty = true;
+                queueScroll();
+            }
+
+            const observer = new ResizeObserver(invalidateLayout);
+            observer.observe(pageHeader);
+            document.querySelectorAll('main > section').forEach(section => observer.observe(section));
+            addEventListener('scroll', queueScroll, { passive: true });
+            addEventListener('resize', invalidateLayout);
+            addEventListener('pageshow', invalidateLayout);
+            motion.addEventListener('change', queueScroll);
+            renderScroll();
 
             // swipe: touch, mouse drag and trackpad
             function deck(stage, track, cards, index, show) {
                 const go = i => {
                     const len = cards().length; i = (i + len) % len; show(i);
-                    const { start, distance } = deckRange(track);
+                    if (layoutDirty) measurePage();
+                    const { start, distance } = ranges.get(track);
                     window.scrollTo({ top: start + (i + 0.5) * distance / len, behavior: 'instant' });
                 };
                 let pointer = null, x0, y0, dx, card, base, frame;
@@ -2015,13 +2025,25 @@
                 stage.addEventListener('pointerup', finishDrag);
                 stage.addEventListener('pointercancel', finishDrag);
                 stage.addEventListener('lostpointercapture', finishDrag);
-                let sum = 0, locked = false, idle;
+                // Only a clearly horizontal gesture advances a card. Let vertical
+                // scrolling start immediately, including diagonal trackpad swipes.
+                let horizontal = 0;
+                let axis;
+                let lastWheel = -Infinity;
                 stage.addEventListener('wheel', e => {
-                    if (e.ctrlKey || Math.abs(e.deltaX) <= 2 * Math.abs(e.deltaY)) return; e.preventDefault();
-                    clearTimeout(idle); idle = setTimeout(() => { sum = 0; locked = false }, 180);
-                    if (locked) return; sum += e.deltaX;
-                    if (Math.abs(sum) > 50) { go(index() + (sum > 0 ? 1 : -1)); locked = true }
-                }, { passive: false });
+                    if (e.ctrlKey) return;
+                    if (e.timeStamp - lastWheel > 180) {
+                        horizontal = 0;
+                        axis = Math.abs(e.deltaX) > 2 * Math.abs(e.deltaY) ? 'horizontal' : 'vertical';
+                    }
+                    lastWheel = e.timeStamp;
+                    if (axis !== 'horizontal') return;
+                    horizontal += e.deltaX;
+                    if (Math.abs(horizontal) > 50) {
+                        axis = 'done';
+                        go(index() + (horizontal > 0 ? 1 : -1));
+                    }
+                }, { passive: true });
                 return go;
             }
             const p = deck(projectStage, projectTrack, () => visibleProjectCards, () => activeProjectIdx, showProjectCard);
