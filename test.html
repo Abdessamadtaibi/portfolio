@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/falcon.png">
+    <title>Abdessamad Taibi — Full-Stack Developer &amp; Data Engineer</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'sky-glow': '#38BDF8',
+                        'sky-tint': '#E0F2FE',
+                        'ice-mist': '#F0F9FF',
+                        'light-primary': '#292c32',
+                        'light-on-primary': '#FFFFFF',
+                        'light-primary-container': '#38BDF8',
+                        'light-on-primary-container': '#003351',
+                        'light-secondary': '#43617C',
+                        'light-on-secondary': '#FFFFFF',
+                        'light-secondary-container': '#C1E0FF',
+                        'light-on-secondary-container': '#45647F',
+                        'light-tertiary': '#894D00',
+                        'light-on-tertiary': '#FFFFFF',
+                        'light-tertiary-container': '#AC6200',
+                        'light-on-tertiary-container': '#FFFBFF',
+                        'light-error': '#BA1A1A',
+                        'light-on-error': '#FFFFFF',
+                        'light-error-container': '#FFDAD6',
+                        'light-on-error-container': '#93000A',
+                        'light-background': '#F7F9FF',
+                        'light-on-background': '#181C20',
+                        'light-surface': '#F7F9FF',
+                        'light-surface-dim': '#D7DAE0',
+                        'light-surface-bright': '#F7F9FF',
+                        'light-surface-container-lowest': '#FFFFFF',
+                        'light-surface-container-low': '#F1F4FA',
+                        'light-surface-container': '#EBEEF4',
+                        'light-surface-container-high': '#E5E8EE',
+                        'light-surface-container-highest': '#DFE3E8',
+                        'light-on-surface': '#181C20',
+                        'light-surface-variant': '#DBE3EE',
+                        'light-on-surface-variant': '#3F4850',
+                        'light-outline': '#707881',
+                        'light-outline-variant': '#BFC7D2',
+                        'light-inverse-surface': '#2D3135',
+                        'light-inverse-on-surface': '#EEF1F7',
+                        'light-inverse-primary': '#93CCFF',
+                        'dark-primary': '#93CCFF',
+                        'dark-on-primary': '#003351',
+                        'dark-primary-container': '#3198DC',
+                        'dark-on-primary-container': '#001524',
+                        'dark-secondary': '#ABCAE9',
+                        'dark-on-secondary': '#11334B',
+                        'dark-secondary-container': '#2D4C66',
+                        'dark-on-secondary-container': '#9DBCDA',
+                        'dark-tertiary': '#FFB875',
+                        'dark-on-tertiary': '#4B2800',
+                        'dark-tertiary-container': '#D07D1C',
+                        'dark-on-tertiary-container': '#210E00',
+                        'dark-error': '#FFB4AB',
+                        'dark-on-error': '#690005',
+                        'dark-error-container': '#93000A',
+                        'dark-on-error-container': '#FFDAD6',
+                        'dark-background': '#101418',
+                        'dark-on-background': '#DFE3E8',
+                        'dark-surface': '#101418',
+                        'dark-surface-dim': '#101418',
+                        'dark-surface-bright': '#353A3E',
+                        'dark-surface-container-lowest': '#0A0F13',
+                        'dark-surface-container-low': '#181C20',
+                        'dark-surface-container': '#1C2024',
+                        'dark-surface-container-high': '#262A2F',
+                        'dark-surface-container-highest': '#31353A',
+                        'dark-on-surface': '#DFE3E8',
+                        'dark-surface-variant': '#3F4850',
+                        'dark-on-surface-variant': '#BFC7D2',
+                        'dark-outline': '#89929B',
+                        'dark-outline-variant': '#3F4850',
+                        'dark-inverse-surface': '#DFE3E8',
+                        'dark-inverse-on-surface': '#2D3135',
+                        'dark-inverse-primary': '#006398',
+                    },
+                    borderRadius: {
+                        'sm': '8px',
+                        'DEFAULT': '16px',
+                        'md': '20px',
+                        'lg': '24px',
+                        'xl': '32px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '64px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Host Grotesk"', 'sans-serif'],
+                        'headline': ['"Host Grotesk"', 'sans-serif'],
+                        'title': ['"Host Grotesk"', 'sans-serif'],
+                        'body': ['"Host Grotesk"', 'sans-serif'],
+                        'label': ['"Host Grotesk"', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+                        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+                        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '700' }],
+                        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+                        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+                        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+                        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '180ms',
+                        'orb-hover': '320ms',
+                        'surface-enter': '400ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'orb-hover': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'orb-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+
+        /* Fluted Glass Prism Wave Backdrop (varied waves from top to bottom matching reference) */
+        .sky-fluted-backdrop {
+            background:
+                /* Wave 1: Top Hero */
+                radial-gradient(ellipse 36% 10% at 18% 6%, rgba(244, 178, 210, 0.52) 0%, transparent 72%),
+                radial-gradient(ellipse 34% 11% at 46% 8%, rgba(92, 198, 255, 0.56) 0%, transparent 70%),
+                radial-gradient(ellipse 36% 10% at 72% 6%, rgba(168, 132, 255, 0.46) 0%, transparent 72%),
+                /* Wave 2: Skills Section */
+                radial-gradient(ellipse 38% 11% at 78% 24%, rgba(244, 172, 206, 0.50) 0%, transparent 72%),
+                radial-gradient(ellipse 34% 12% at 52% 26%, rgba(86, 128, 255, 0.54) 0%, transparent 70%),
+                radial-gradient(ellipse 36% 11% at 24% 25%, rgba(92, 198, 255, 0.52) 0%, transparent 72%),
+                /* Wave 3: Projects Section */
+                radial-gradient(ellipse 38% 12% at 22% 45%, rgba(244, 178, 210, 0.55) 0%, transparent 72%),
+                radial-gradient(ellipse 34% 13% at 48% 46%, rgba(92, 198, 255, 0.60) 0%, transparent 70%),
+                radial-gradient(ellipse 38% 12% at 74% 43%, rgba(168, 132, 255, 0.50) 0%, transparent 72%),
+                /* Wave 4: Experience & Certifications */
+                radial-gradient(ellipse 36% 12% at 76% 68%, rgba(92, 198, 255, 0.56) 0%, transparent 72%),
+                radial-gradient(ellipse 34% 12% at 50% 70%, rgba(86, 128, 255, 0.54) 0%, transparent 70%),
+                radial-gradient(ellipse 38% 11% at 22% 69%, rgba(244, 172, 206, 0.52) 0%, transparent 72%),
+                /* Wave 5: Bottom Contact */
+                radial-gradient(ellipse 38% 11% at 26% 91%, rgba(168, 132, 255, 0.48) 0%, transparent 72%),
+                radial-gradient(ellipse 34% 11% at 54% 92%, rgba(92, 198, 255, 0.56) 0%, transparent 70%),
+                radial-gradient(ellipse 36% 10% at 78% 90%, rgba(244, 178, 210, 0.50) 0%, transparent 72%),
+                linear-gradient(180deg, #F8FAFD 0%, #F4F7FB 50%, #F8FAFD 100%);
+        }
+
+        .fluted-glass-slats {
+            background-image: repeating-linear-gradient(90deg,
+                    rgba(255, 255, 255, 0.62) 0px,
+                    rgba(255, 255, 255, 0.08) 12px,
+                    rgba(235, 240, 248, 0.24) 22px,
+                    rgba(255, 255, 255, 0.66) 30px);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        /* Colorless Liquid Glass Hierarchy (pure neutral white & specular rim, zero color tint) */
+
+        /* Tier 1: Outer Section Containers */
+        .liquid-glass-container {
+            position: relative;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.28) 100%);
+            backdrop-filter: blur(20px) saturate(165%);
+            -webkit-backdrop-filter: blur(20px) saturate(165%);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow:
+                0 20px 44px -12px rgba(15, 23, 42, 0.10),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+                inset 0 -1.5px 1px rgba(255, 255, 255, 0.55),
+                inset 0 10px 24px rgba(255, 255, 255, 0.38),
+                inset 0 -10px 24px rgba(255, 255, 255, 0.18);
+        }
+
+        .liquid-glass-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(130deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.04) 38%, transparent 65%);
+            pointer-events: none;
+        }
+
+        /* Tier 2: Inner Cards (Colorless Frosted Liquid Glass) */
+        .glass-surface {
+            position: relative;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.34) 100%);
+            backdrop-filter: blur(18px) saturate(165%);
+            -webkit-backdrop-filter: blur(18px) saturate(165%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 12px 28px -8px rgba(15, 23, 42, 0.09),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+                inset 0 -1.5px 1px rgba(255, 255, 255, 0.58),
+                inset 0 8px 18px rgba(255, 255, 255, 0.42),
+                inset 0 -8px 18px rgba(255, 255, 255, 0.22);
+        }
+
+        /* Tier 3: Secondary Glass Buttons, Badges & Skill Pills (Clear center + crisp specular bezel) */
+        .glass-btn {
+            position: relative;
+            background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.28) 62%, rgba(255, 255, 255, 0.54) 100%);
+            backdrop-filter: blur(14px) saturate(170%);
+            -webkit-backdrop-filter: blur(14px) saturate(170%);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            box-shadow:
+                0 6px 16px -4px rgba(15, 23, 42, 0.08),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+                inset 0 -1.5px 1px rgba(255, 255, 255, 0.55),
+                inset 0 6px 12px rgba(255, 255, 255, 0.46),
+                inset 0 -6px 12px rgba(255, 255, 255, 0.22);
+        }
+
+        .glass-btn:hover {
+            background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.42) 62%, rgba(255, 255, 255, 0.68) 100%);
+            box-shadow:
+                0 10px 22px -4px rgba(15, 23, 42, 0.12),
+                inset 0 1.5px 1px rgba(255, 255, 255, 1),
+                inset 0 -1.5px 1px rgba(255, 255, 255, 0.68),
+                inset 0 7px 14px rgba(255, 255, 255, 0.58),
+                inset 0 -7px 14px rgba(255, 255, 255, 0.30);
+        }
+
+        /* Tier 4: Primary Colorless Glass Buttons (Higher specular density + crisp rim for hierarchy) */
+        .glass-btn-primary {
+            position: relative;
+            background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.62) 62%, rgba(255, 255, 255, 0.84) 100%);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1.5px solid rgba(255, 255, 255, 0.98);
+            box-shadow:
+                0 10px 24px -5px rgba(15, 23, 42, 0.14),
+                inset 0 1.5px 1px rgba(255, 255, 255, 1),
+                inset 0 -1.5px 1px rgba(255, 255, 255, 0.72),
+                inset 0 8px 16px rgba(255, 255, 255, 0.68),
+                inset 0 -8px 16px rgba(255, 255, 255, 0.35);
+        }
+
+        .glass-btn-primary:hover {
+            background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.76) 62%, rgba(255, 255, 255, 0.92) 100%);
+            box-shadow:
+                0 14px 28px -5px rgba(15, 23, 42, 0.18),
+                inset 0 1.5px 1px rgba(255, 255, 255, 1),
+                inset 0 -1.5px 1px rgba(255, 255, 255, 0.80),
+                inset 0 9px 18px rgba(255, 255, 255, 0.78),
+                inset 0 -9px 18px rgba(255, 255, 255, 0.42);
+        }
+
+        #skills { padding-bottom: 3rem; scroll-margin-top: 90px; }
+        #skill-panel { position: sticky; top: var(--pin, 96px);  }
+        #skill-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 18px 8px;
+            min-height: 228px;
+            align-content: start;
+        }
+        .skill-tile {
+            background: transparent;
+            display: grid;
+            justify-items: center;
+            gap: 6px;
+            font-size: 14px;
+            line-height: 18px;
+        }
+        .skill-tile img, .skill-tile svg {
+            width: 40px;
+            height: 40px;
+            transition: transform 180ms ease;
+        }
+        .skill-tile:is(:hover,:focus-visible) :is(img,svg) { transform: scale(1.18); }
+        #skill-inspector { height: 148px; overflow: auto; }
+        @media(max-width: 1023px) {
+            #skill-grid { grid-template-columns: repeat(4,minmax(0,1fr)); min-height: 310px; }
+            .skill-tile { font-size: 12px; line-height: 14px; gap: 4px; }
+            .skill-tile img, .skill-tile svg { width: 32px; height: 32px; }
+            #skill-grid { grid-auto-rows: 64px; }
+        }
+        @media(max-width: 480px) {
+            #skill-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px 4px; min-height: 424px; }
+        }
+
+        /* Part-by-Part Vertical Scroll Reveal */
+        .reveal-section {
+            transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-section.is-waiting {
+            transform: translateY(20px);
+        }
+
+        .reveal-section.is-visible {
+            transform: translateY(0);
+        }
+
+        @keyframes blink-cursor {
+
+            0%,
+            49% {
+                opacity: 1;
+            }
+
+            50%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 0.92em;
+            background-color: #292c32;
+            margin-left: 6px;
+            vertical-align: -0.08em;
+            border-radius: 2px;
+            animation: blink-cursor 0.9s infinite;
+        }
+    </style>
+    <style>
+        body.sky-fluted-backdrop {
+            isolation: isolate;
+            background: #f8f9fc;
+        }
+
+        .fluted-glass-slats { display: none; }
+
+        body :is(.liquid-glass-container, .glass-surface, .glass-btn, .glass-btn-primary, .flow-node, .flow-banner,
+                 button:not(.skill-tile), .rounded-full[class*="bg-light-surface"]) {
+            background: radial-gradient(ellipse at 50% 120%, #ffffff80, transparent 56%),
+                        linear-gradient(155deg, #ffffff80, #ffffff24 48%, #edf7ff42);
+            border: 1px solid;
+            border-color: #fffffff2 #cad7e47a #ffffffeb #d3dee88c;
+            box-shadow: inset 0 1px 2px white, inset 0 -2px 5px #ffffff94,
+                        0 3px 12px #48648316;
+            --glass-blur: 16px;
+            -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+            backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+        }
+
+        body .liquid-glass-container {
+            --glass-blur: 8px;
+        }
+
+        body header .glass-surface {
+            --glass-blur: 22px;
+        }
+
+        /* Nested controls share the blur of their containing panel. */
+        body .liquid-glass-container :is(.glass-surface, button, .glass-btn, .glass-btn-primary),
+        body > header :is(.glass-btn, .glass-btn-primary) {
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+
+        body .glass-btn-primary, body :is(button:not(.skill-tile), a.glass-btn, a.glass-btn-primary):hover {
+            background-color: #ffffffa6;
+            border-color: white #c6d5e3 white #cbd9e6;
+        }
+
+        body :is(a, button):focus-visible { outline: 2px solid #30668d; outline-offset: 3px; }
+
+        .hero-portrait::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 -3px;
+            height: 10px;
+            pointer-events: none;
+            -webkit-backdrop-filter: blur(2px);
+            backdrop-filter: blur(2px);
+            -webkit-mask-image: linear-gradient(transparent, black 70%, transparent);
+            mask-image: linear-gradient(transparent, black 70%, transparent);
+        }
+
+        .deck-track > .liquid-glass-container {
+            position: sticky;
+            top: var(--deck-top, 96px);
+        }
+
+        .deck-track::after {
+            content: "";
+            display: block;
+            height: calc(var(--steps) * clamp(200px, 38svh, 400px));
+        }
+
+        @media (max-width: 767px) {
+            body > header { top: 0; padding: 8px 12px; }
+            main section[id] { padding: 18px 12px; scroll-margin-top: 76px; }
+            main .liquid-glass-container { padding: 16px; gap: 14px; }
+            #hero .liquid-glass-container { padding: 12px 16px 20px; }
+            #hero .grid { gap: 12px; }
+            #hero .grid > :first-child { justify-content: center; }
+            #hero .grid > :last-child { padding-bottom: 0; gap: 14px; }
+            .hero-portrait { max-width: min(62vw, 245px); }
+            .hero-portrait img { max-height: 32svh; }
+            #hero a { padding: 10px 12px; font-size: 14px; }
+            #hero .grid > div, #contact .liquid-glass-container > * { min-width: 0; max-width: 100%; }
+            #contact span { overflow-wrap: anywhere; white-space: normal; }
+            .deck-track h2 { font-size: 22px; line-height: 1.2; }
+            .deck-track .cert-slide { padding: 14px; gap: 12px; }
+            .project-card h3 { font-size: 20px; line-height: 1.25; }
+            .deck-track .project-filter-btn {
+                padding: 6px 9px;
+                min-height: 38px;
+                font-size: 12px;
+            }
+            #cert-scroll-track .cert-heading {
+                padding: 10px 12px 0;
+                gap: 8px;
+                flex-wrap: nowrap;
+            }
+            .cert-heading h2 { text-wrap: balance; }
+            #cert-counter { padding-left: 0; white-space: nowrap; }
+            #project-deck-stage, #cert-stage { touch-action: pan-y pinch-zoom; }
+        }
+
+        .page-wave {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .page-wave::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--wave) center / 100% 100% no-repeat;
+            mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+            transform: translate3d(var(--wave-x, -38%), var(--wave-y, 0%), 0);
+        }
+
+        /* Shared grid cells keep the deck steady as the active card changes. */
+        #project-deck-stage, #cert-stage {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            isolation: isolate;
+            overflow: clip;
+            touch-action: pan-y;
+            cursor: grab;
+            border-radius: 24px;
+            box-shadow: 0 8px 24px #35456312;
+        }
+
+        body :is(.project-card, .cert-slide) {
+            grid-area: 1 / 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            background: linear-gradient(145deg, #fff, #f5f8fc);
+            transition: transform 220ms ease-out;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        :is(.project-card, .cert-slide)[inert] {
+            visibility: hidden;
+            pointer-events: none;
+            transition: none;
+        }
+
+        body .dragging {
+            transition: none;
+            cursor: grabbing;
+        }
+
+        #project-scroll-track > .liquid-glass-container {
+            padding: clamp(12px, 2vw, 26px);
+            gap: 16px;
+        }
+
+        #project-deck-stage {
+            max-width: 840px;
+            margin-inline: auto;
+            background: linear-gradient(145deg, #ffffffab, #f5f8fc99);
+        }
+
+        #project-deck-stage .project-card {
+            padding: 18px clamp(16px, 3vw, 34px);
+            background: radial-gradient(ellipse at 8% 64%, #b8e6ff40, transparent 60%),
+                        radial-gradient(ellipse at 98% 0%, #dfd4ff57, transparent 64%);
+            border: 1px solid white;
+            border-radius: inherit;
+            gap: 14px;
+            justify-content: space-between;
+        }
+
+        .project-card h3 {
+            font-size: clamp(20px, 2.2vw, 26px);
+            line-height: 1.15;
+            font-weight: 700;
+            text-align: center;
+            text-wrap: balance;
+        }
+
+        .project-card .project-purpose {
+            margin: 5px auto 0;
+            color: #414d60;
+            font-size: 14px;
+            line-height: 1.4;
+            text-align: center;
+            text-wrap: balance;
+        }
+
+        .project-map {
+            flex-grow: 1;
+            --arrow: 22px;
+            --lane: minmax(0, 1fr);
+            display: grid;
+            align-items: stretch;
+            min-width: 0;
+        }
+
+        .store-map {
+            grid-template-columns: var(--lane) 12% var(--lane);
+            grid-template-rows: auto var(--arrow) auto var(--arrow) auto;
+            grid-template-areas:
+                "store     extract   ingest"
+                ".         .         load"
+                "warehouse warehouse warehouse"
+                "transform .         report"
+                "models    .         dashboard";
+        }
+
+        .lake-map {
+            grid-template-columns: var(--lane) 6% var(--lane) 6% var(--lane);
+            grid-template-rows: auto var(--arrow) auto var(--arrow) auto;
+            grid-template-areas:
+                "scheduler trigger dbt       .    ."
+                "schedule  .       model     .    ."
+                "spark     write   lake      read query"
+                ".         .       catalogue .    serve"
+                ".         .       versions  .    bi";
+        }
+
+        .clinical-map {
+            grid-template-columns: var(--lane) 10% var(--lane);
+            grid-template-rows: auto var(--arrow) auto var(--arrow) auto;
+            grid-template-areas:
+                "records  .      login"
+                "clean    .      auth"
+                "pandas   .      app"
+                "save     .      app"
+                "database access app";
+        }
+
+        .booking-map {
+            grid-template-columns: 31% 8% var(--lane) 3% var(--lane);
+            grid-template-rows: auto var(--arrow) auto var(--arrow) auto;
+            grid-template-areas:
+                "phone .       rooms       .           coach"
+                "phone .       roomTime    .           coachTime"
+                "phone request booking     booking     booking"
+                "phone .       confirm     confirm     confirm"
+                "phone .       appointment appointment appointment";
+        }
+
+        .league-map {
+            grid-template-columns: var(--lane) 3% var(--lane) 8% 32%;
+            grid-template-rows: 1fr var(--arrow) auto;
+            grid-template-areas:
+                "teams  .      tournaments .       match"
+                "roster .      fixtures    .       match"
+                "league league league      publish match";
+        }
+
+        .turnover-map {
+            grid-template-columns: repeat(3, var(--lane));
+            grid-template-rows: auto var(--arrow) auto var(--arrow) auto;
+            grid-template-areas:
+                "features   features   features"
+                "trainA     trainB     trainC"
+                "baseline   forest     boost"
+                "scoreA     scoreB     scoreC"
+                "validation validation validation";
+            column-gap: 2%;
+        }
+
+        :where(.project-card) :is(.flow-node, .flow-banner) {
+            --glass-blur: 6px;
+            border-radius: 16px;
+            align-items: center;
+            padding: 11px 16px;
+            min-width: 0;
+        }
+
+        .flow-banner {
+            --ink: #604795;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            font-size: 13px;
+            line-height: 1.35;
+            padding-block: 9px;
+        }
+
+        .flow-banner strong { color: var(--ink); }
+        .flow-node {
+            --ink: #266687;
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: 2px 12px;
+            align-content: center;
+        }
+        .flow-node:nth-of-type(2) { --ink: #9b5114; }
+        .flow-node:nth-of-type(3) { --ink: #325b99; }
+        .flow-node:nth-of-type(4) { --ink: #6146a0; }
+        .flow-node:last-of-type { --ink: #126951; }
+        .flow-node > .flow-icon { grid-row: 1 / 3; }
+        .flow-node p { grid-column: 2; }
+        @media (min-width: 641px) {
+            .flow-node:has(ul) { grid-template-columns: auto minmax(0, 1fr) auto; }
+            .flow-node ul { grid-area: 1 / 3 / 3 / 4; }
+        }
+        .flow-node small {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .09em;
+            color: var(--ink);
+        }
+
+        .flow-node strong { display: block; font-size: 16px; line-height: 1.35; }
+        .flow-node p { font-size: 13px; line-height: 1.35; color: #405063; }
+        .flow-icon {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            color: var(--ink);
+            background: #ffffffde;
+            box-shadow: 0 1px 5px #1d33551a;
+        }
+        .flow-icon img { width: 76%; height: 76%; object-fit: contain; }
+        .flow-banner .flow-icon { width: 30px; height: 30px; }
+        .flow-node ul {
+            display: flex;
+            gap: 6px;
+            margin-left: auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .flow-node ul li {
+            padding: 4px 10px;
+            background: #ffffffbf;
+            border: 1px solid #ccdbec;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #304967;
+        }
+
+        .flow-link {
+            position: relative;
+            width: 2px;
+            justify-self: center;
+            color: #657eb2;
+            background: repeating-linear-gradient(to bottom, currentColor 0 5px, transparent 5px 9px);
+            background-size: 100% 9px;
+        }
+        .flow-link::after, .flow-link.return::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: -3px;
+            border: 4px solid transparent;
+            border-top: 6px solid currentColor;
+            border-bottom: 0;
+        }
+        .flow-link.return::before { top: 0; bottom: auto; transform: rotate(180deg); }
+        .flow-link:is(.across, .publish-link) {
+            align-self: center;
+            width: 100%;
+            height: 2px;
+            color: #b0713a;
+            background: repeating-linear-gradient(to right, currentColor 0 5px, transparent 5px 9px);
+            background-size: 9px 100%;
+        }
+        .flow-link:is(.across, .publish-link)::after { left: auto; right: -1px; bottom: -2px; transform: rotate(-90deg); }
+        .flow-link.across.return::before {
+            top: -2px;
+            left: -1px;
+            transform: rotate(90deg);
+        }
+        @keyframes flow-down { to { background-position-y: 9px; } }
+        @keyframes flow-right { to { background-position-x: 9px; } }
+        @media (prefers-reduced-motion: no-preference) {
+            #projects.in-view .project-card:not([inert]) .flow-link {
+                animation: flow-down .55s linear infinite;
+            }
+            #projects.in-view .project-card:not([inert]) .flow-link:is(.across, .publish-link) {
+                animation-name: flow-right;
+            }
+        }
+
+        .project-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .project-actions a, .project-actions button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 38px;
+            padding: 6px 14px;
+            border-radius: 99px;
+        }
+        .project-actions .material-symbols-outlined { font-size: 18px; }
+        .project-actions button { margin-left: auto; }
+
+        @media (max-width: 767px), (max-height: 800px) {
+            #project-scroll-track > .liquid-glass-container { gap: 10px; padding-bottom: 10px; }
+            #project-deck-stage .project-card { gap: 9px; padding: 12px; }
+            .flow-node { padding: 8px 10px; gap: 2px 8px; }
+            .flow-node strong { font-size: 14px; }
+            .flow-node p, .flow-banner { font-size: 12px; }
+            .project-map { --arrow: 16px; }
+            .flow-icon { width: 30px; height: 30px; }
+        }
+
+        @media (max-width: 767px) {
+            #project-scroll-track > .liquid-glass-container { padding: 10px; }
+            #project-scroll-track > .liquid-glass-container > div:first-child > div:first-child {
+                padding: 8px 10px 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            #project-scroll-track > div > div:first-child { gap: 6px; }
+            #project-scroll-track h2 { font-size: 20px; }
+            #project-scroll-track .project-filter-btn { padding-inline: 8px; }
+            #project-deck-stage .project-card { padding: 12px 8px; }
+            .project-card .project-purpose { font-size: 12px; }
+            .flow-banner { padding: 6px 9px; gap: 6px; }
+            .flow-node {
+                display: grid;
+                grid-template-columns: 23px 1fr;
+                gap: 3px 5px;
+                align-content: center;
+                padding: 7px;
+                border-radius: 12px;
+            }
+            .flow-icon { width: 23px; height: 23px; border-radius: 7px; }
+            .flow-icon .material-symbols-outlined { font-size: 17px; }
+            .flow-node small { font-size: 9px; letter-spacing: .04em; }
+            .flow-node strong { font-size: 13px; }
+            .flow-node .flow-icon { grid-row: 1; }
+            .flow-node p, .flow-node ul { grid-column: 1 / -1; }
+            .flow-node ul { margin: 2px 0 0; gap: 4px; }
+            .flow-node ul li { padding: 2px 6px; font-size: 11px; }
+            .project-actions { gap: 5px; font-size: 12px; }
+            .project-actions a, .project-actions button { padding: 5px 10px; }
+        }
+
+        @media (max-height: 700px) and (max-width: 767px) {
+            #project-scroll-track > .liquid-glass-container { padding-block: 6px; gap: 6px; }
+            #project-deck-stage .project-card { padding-block: 7px; gap: 6px; }
+            #project-deck-stage .flow-node { padding-block: 5px; }
+            #project-deck-stage .flow-banner { padding-block: 3px; }
+        }
+
+        .project-map :is(.clinical-app, .booking-phone, .match-day),
+        .turnover-map :is(.node-baseline, .node-forest, .node-boost),
+        .league-map :is(.node-teams, .node-tournaments) {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+        }
+        .clinical-app { grid-area: app; }
+        .booking-phone { grid-area: phone; }
+        .match-day { grid-area: match; }
+        .app-feature, .fixture-pair {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .app-feature {
+            align-self: stretch;
+            border-top: 1px solid #61799b29;
+            padding-top: 6px;
+        }
+        .project-map .booking-phone {
+            border-radius: 28px;
+            border: 3px solid #65799550;
+            box-shadow: inset 0 0 0 2px white, 0 4px 14px #38578812;
+            gap: 12px;
+        }
+        .booking-phone::before {
+            content: "";
+            width: 28%;
+            height: 4px;
+            border-radius: 5px;
+            background: #65799560;
+        }
+        .booking-phone ol {
+            list-style: decimal inside;
+            font-size: 13px;
+            text-align: left;
+        }
+        .booking-phone li { padding: 8px 2px; border-top: 1px solid #61799b29; }
+        .booking-phone li::marker { color: #415c90; font-weight: 700; }
+        .league-map :is(.node-teams, .node-tournaments) strong {
+            color: var(--ink);
+            font-size: clamp(26px, 4vw, 44px);
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+        }
+        .fixture-pair {
+            width: 100%;
+            margin-block: 12px;
+            padding: 16px 4px;
+            border: 1px solid #fff;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #def6ec99 49.5%, white 49.5% 50.5%, #def6ec99 50.5%);
+        }
+        .fixture-pair .flow-icon:first-child { color: #325b99; }
+        .fixture-pair .flow-icon:last-child { color: #ac5535; }
+        @media (max-width: 640px) {
+            .store-map { grid-template-columns: var(--lane) 7% var(--lane); }
+            .lake-map .flow-node, .turnover-map :is(.node-baseline, .node-forest, .node-boost) {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                padding-inline: 3px;
+                gap: 3px;
+            }
+            .lake-map .flow-node strong, .turnover-map .flow-node strong { font-size: 12px; }
+            .lake-map .flow-node p, .turnover-map .flow-node p { font-size: 11px; }
+            .lake-map .flow-node small { font-size: 8px; }
+            .booking-map {
+                grid-template-columns: 37% 6% var(--lane);
+                grid-template-rows: auto 6px auto var(--arrow) auto var(--arrow) auto;
+                grid-template-areas:
+                    "phone .       rooms"
+                    "phone .       ."
+                    "phone .       coach"
+                    "phone .       coachTime"
+                    "phone request booking"
+                    "phone .       confirm"
+                    "phone .       appointment";
+            }
+            .booking-map .room-link { display: none; }
+            .booking-phone li { padding-block: 6px; }
+            .booking-map .flow-node, .league-map .flow-node { padding-inline: 5px; }
+            .booking-phone ol, .app-feature, .fixture-pair { font-size: 11px; }
+            .app-feature, .fixture-pair { gap: 4px; }
+            .league-map {
+                grid-template-columns: var(--lane) 5% var(--lane);
+                grid-template-rows: auto var(--arrow) auto var(--arrow) auto;
+                grid-template-areas:
+                    "teams   .       tournaments"
+                    "roster  .       fixtures"
+                    "league  league  league"
+                    "publish publish publish"
+                    "match   match   match";
+            }
+            .league-map .publish-link {
+                width: var(--arrow);
+                transform: rotate(90deg);
+            }
+            .league-map .flow-node.match-day { display: grid; grid-template-columns: auto 1fr auto; }
+            .match-day .app-feature { grid-column: 1 / -1; }
+            .fixture-pair { margin: 0; padding: 5px; }
+        }
+
+        .cert-slide>div:first-child {
+            flex: none !important;
+            width: 100%;
+            aspect-ratio: 990 / 765
+        }
+
+        .cert-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            -webkit-user-drag: none
+        }
+
+        #cert-scroll-track > .liquid-glass-container {
+            padding: clamp(8px, 1.5vw, 20px);
+            gap: 12px;
+        }
+
+        #cert-stage .cert-slide {
+            padding: 6px;
+            gap: 8px;
+        }
+
+        #cert-stage .cert-slide > div:last-child {
+            padding: 4px 8px 8px;
+        }
+
+        @media (min-width: 768px) {
+            #cert-stage {
+                /* Reserve space for navigation, heading and certificate details. */
+                max-width: max(440px, calc((100svh - 350px) * 990 / 765 + 16px));
+                margin-inline: auto;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .wave i {
+                animation: none
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="sky-fluted-backdrop text-light-on-surface font-body antialiased selection:bg-sky-glow selection:text-light-on-primary">
+
+    <!-- Fixed Fluted Frosted-Glass Overlay -->
+    <div class="page-wave" aria-hidden="true"></div>
+
+    <!-- Floating Glass Navigation -->
+    <header class="sticky top-4 z-50 px-gutter-lg pt-4">
+        <nav aria-label="Primary Navigation"
+            class="max-w-7xl mx-auto rounded-full glass-surface px-5 py-2.5 flex items-center justify-between gap-4">
+            <a href="#hero" class="flex items-center gap-3 group">
+                <img src="images/logo1.png" alt="Abdessamad Taibi" width="48" height="30" class="w-10 sm:w-12 h-auto object-contain">
+                <span class="font-display text-title-md text-light-on-surface tracking-tight hidden sm:inline"
+                    data-design-text-token="title-md">
+                    Abdessamad Taibi
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-6">
+                <a href="#projects"
+                    class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Projects</a>
+                <a href="#skills"
+                    class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Skills</a>
+                <a href="#experience"
+                    class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Experience</a>
+                <a href="#credentials"
+                    class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Credentials</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- COMPONENT: button-primary -->
+                <a href="#contact" data-component-id="button-primary" data-component-type="button"
+                    data-component-variant="primary"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full glass-btn-primary text-light-on-surface font-bold font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-glow active:scale-95 transition-transform duration-state-change">
+                    <span data-design-text-token="label-md">Get in Touch</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="relative">
+
+        <!-- SECTION 1: HERO & SEAMLESS PORTRAIT -->
+        <section id="hero" class="max-w-7xl mx-auto px-page-margin pt-10 pb-14">
+            <div
+                class="liquid-glass-container rounded-xl px-8 pt-10 pb-0 md:px-14 md:pt-12 md:pb-0 relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 items-end gap-8">
+                    <!-- Large Background-Free Portrait on the Bottom-Right End of Hero Container -->
+                    <div class="lg:col-span-5 lg:order-2 flex justify-center lg:justify-end items-end relative">
+                        <div class="hero-portrait relative w-full max-w-[360px] lg:max-w-[440px] flex justify-center">
+                            <img src="images/portfolio_profil.webp"
+                                alt="Abdessamad Taibi portrait"
+                                class="w-full h-auto object-contain object-bottom drop-shadow-[0_24px_38px_rgba(3,105,161,0.22)] select-none">
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 lg:order-1 flex flex-col gap-5 pb-10 md:pb-12">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <div
+                                class="inline-flex items-center gap-1 p-1 rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant/60">
+                                <button type="button" id="btn-role-fullstack" onclick="setProfileRole(0)"
+                                    class="px-3 py-1 rounded-full font-label text-label-sm glass-btn-primary text-light-on-surface font-bold">
+                                    Full-Stack
+                                </button>
+                                <button type="button" id="btn-role-data" onclick="setProfileRole(1)"
+                                    class="px-3 py-1 rounded-full font-label text-label-sm text-light-on-surface hover:text-light-primary">
+                                    Data Engineer
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <p class="font-label text-label-lg text-light-primary uppercase tracking-wider"
+                                data-design-text-token="label-lg">
+                                Abdessamad Taibi
+                            </p>
+                            <!-- COMPONENT: typography-display -->
+                            <h1 data-component-id="typography-display" data-component-type="typography"
+                                data-component-variant="display" data-design-text-token="display-lg"
+                                class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface min-h-[2.2em] md:min-h-[1.25em]">
+                                <span id="dynamic-role-text">Full-Stack Developer</span><span class="typing-cursor"
+                                    aria-hidden="true"></span>
+                            </h1>
+                        </div>
+
+                        <!-- COMPONENT: typography-body -->
+                        <p id="dynamic-role-summary" data-component-id="typography-body"
+                            data-component-type="typography" data-component-variant="body"
+                            data-design-text-token="body-lg"
+                            class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                            Final-year software engineering student at ENSAO with 2+ years building enterprise back-ends
+                            (Java/Spring Boot, Python/Django), modern React/Next.js &amp; React Native apps, and
+                            end-to-end ELT lakehouse pipelines.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <!-- COMPONENT: button-with-icon -->
+                            <a href="#projects" data-component-id="button-with-icon" data-component-type="button"
+                                data-component-variant="with-icon"
+                                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full glass-btn-primary text-light-on-surface font-bold font-label text-label-lg active:scale-95 transition-transform duration-state-change">
+                                <span class="material-symbols-outlined text-title-md" aria-hidden="true">orbit</span>
+                                <span data-design-text-token="label-lg">View Projects</span>
+                            </a>
+
+                            <!-- COMPONENT: button-secondary -->
+                            <a href="#skills" data-component-id="button-secondary" data-component-type="button"
+                                data-component-variant="secondary"
+                                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full glass-btn text-light-on-surface font-label text-label-lg active:scale-95 transition-transform duration-state-change">
+                                <span data-design-text-token="label-lg">Explore Skills</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: PROJECTS -->
+        <section id="projects" class="reveal-section max-w-7xl mx-auto px-page-margin py-12">
+            <div id="project-scroll-track" class="relative deck-track">
+                <div class="liquid-glass-container rounded-xl p-6 md:p-10 flex flex-col gap-6">
+                    <div class="flex flex-wrap items-end justify-between gap-4">
+                        <div>
+                            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+                                Engineering &amp; Data Projects
+                            </h2>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects">
+                            <button type="button" data-project-filter="all"
+                                class="project-filter-btn px-4 py-2 rounded-full glass-btn-primary text-light-on-surface font-bold font-label text-label-md">All</button>
+                            <button type="button" data-project-filter="data"
+                                class="project-filter-btn px-4 py-2 rounded-full glass-btn text-light-on-surface font-label text-label-md hover:text-light-primary">Data
+                                &amp; AI</button>
+                            <button type="button" data-project-filter="fullstack"
+                                class="project-filter-btn px-4 py-2 rounded-full glass-btn text-light-on-surface font-label text-label-md hover:text-light-primary">Full-Stack
+                                &amp; Mobile</button>
+                        </div>
+                    </div>
+
+                    <div id="project-deck-stage" class="relative w-full" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SKILLS -->
+        <section id="skills" class="max-w-7xl mx-auto px-page-margin py-12">
+            <div id="skill-panel" class="liquid-glass-container rounded-xl p-4 md:p-7 flex flex-col gap-5">
+                <h2 class="text-center font-headline text-xl md:text-4xl font-semibold">
+                    Working with<br><span id="stack-title">Full-Stack Technologies</span>
+                </h2>
+                <div id="skill-grid"></div>
+                <!-- Live Skill Inspector: Shows Projects & Certificates for Hovered Skill -->
+                <div id="skill-inspector"
+                    class="glass-surface rounded-xl p-3 grid grid-cols-1 lg:grid-cols-12 gap-2 items-center">
+                    <div class="lg:col-span-4 flex items-center gap-4">
+                        <div id="inspector-icon"
+                            class="w-16 h-16 rounded-2xl glass-btn flex items-center justify-center shrink-0 p-3"></div>
+                        <div>
+                            <p id="inspector-tag"
+                                class="font-label text-label-sm text-light-on-surface-variant uppercase">Core Language
+                            </p>
+                            <h3 id="inspector-name" class="font-title text-title-lg text-light-on-surface">Python</h3>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 flex flex-col gap-1.5">
+                        <p class="font-label text-label-sm text-light-on-surface-variant uppercase">Applied in Projects
+                        </p>
+                        <div id="inspector-projects" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <div class="lg:col-span-4 flex flex-col gap-1.5">
+                        <p class="font-label text-label-sm text-light-on-surface-variant uppercase">Verified in
+                            Certificates</p>
+                        <div id="inspector-certs" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                </div>
+            </div>
+            <div style="height:75svh" aria-hidden="true"></div>
+        </section>
+
+        <!-- SECTION 4: EXPERIENCE & EDUCATION -->
+        <section id="experience" class="reveal-section max-w-7xl mx-auto px-page-margin py-12">
+            <div class="liquid-glass-container rounded-xl p-6 md:p-10 flex flex-col gap-6">
+                <div>
+                    <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Industry
+                        &amp; Academic Track</p>
+                    <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+                        Experience &amp; Education
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <article class="glass-surface rounded-lg p-6 flex flex-col gap-3">
+                        <header class="flex items-start justify-between gap-3">
+                            <div>
+                                <h3 class="font-title text-title-lg text-light-on-surface">Network Log Monitoring with
+                                    Wazuh</h3>
+                                <p class="font-label text-label-md text-light-primary">WIFIBOSS Enterprise · Internship
+                                    (2 Months)</p>
+                            </div>
+                            <span
+                                class="inline-flex items-center justify-center w-10 h-10 rounded-full glass-btn text-light-primary shrink-0">
+                                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">security</span>
+                            </span>
+                        </header>
+                        <p class="font-body text-body-md text-light-on-surface-variant">
+                            Analyzed the Wazuh Manager, Indexer/OpenSearch, and decoder/rules pipeline across server
+                            infrastructure; built security KPI dashboards in OpenSearch Dashboards.
+                        </p>
+                    </article>
+
+                    <article class="glass-surface rounded-lg p-6 flex flex-col gap-3">
+                        <header class="flex items-start justify-between gap-3">
+                            <div>
+                                <h3 class="font-title text-title-lg text-light-on-surface">Taalim — Blockly Learning
+                                    Platform</h3>
+                                <p class="font-label text-label-md text-light-primary">SILIAD · Internship (2 Months)
+                                </p>
+                            </div>
+                            <span
+                                class="inline-flex items-center justify-center w-10 h-10 rounded-full glass-btn text-light-primary shrink-0">
+                                <span class="material-symbols-outlined text-title-lg"
+                                    aria-hidden="true">code_blocks</span>
+                            </span>
+                        </header>
+                        <p class="font-body text-body-md text-light-on-surface-variant">
+                            Built an interactive educational coding platform combining a Django REST API and MySQL
+                            back-end with a React.js and Google Blockly front-end.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="glass-surface rounded-lg p-5">
+                        <p class="font-label text-label-sm text-light-primary">2021 – 2027 (5th Year · Final Year)</p>
+                        <h3 class="font-title text-title-md text-light-on-surface mt-1">Engineering Degree — MGSI</h3>
+                        <p class="font-body text-body-sm text-light-on-surface-variant">Information Systems Management
+                            &amp; Governance · ENSAO Oujda</p>
+                    </div>
+                    <div class="glass-surface rounded-lg p-5 flex flex-col justify-between gap-3">
+                        <div>
+                            <p class="font-label text-label-sm text-light-primary">2021 · Languages</p>
+                            <h3 class="font-title text-title-md text-light-on-surface mt-1">Baccalaureate in
+                                Mathematical Sciences (Option A)</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1 rounded-full glass-btn text-light-primary font-label text-label-sm">Arabic
+                                · Native</span>
+                            <span
+                                class="px-3 py-1 rounded-full glass-btn text-light-primary font-label text-label-sm">French
+                                · Advanced</span>
+                            <span
+                                class="px-3 py-1 rounded-full glass-btn text-light-primary font-label text-label-sm">English
+                                · Advanced</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: SCROLL-DRIVEN CENTERED RIGHT-TO-LEFT CERTIFICATIONS SHOWCASE -->
+        <section id="credentials" class="reveal-section max-w-7xl mx-auto px-page-margin py-12">
+            <div id="cert-scroll-track" class="relative deck-track">
+                <div
+                    class="liquid-glass-container rounded-xl p-6 md:p-8 flex flex-col gap-6 overflow-x-clip">
+                    <div class="cert-heading flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+                                Certifications Showcase
+                            </h2>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="cert-counter"
+                                class="font-label text-label-md text-light-on-surface font-bold pl-2 tabular-nums">1 /
+                                5</span>
+                        </div>
+                    </div>
+
+                    <!-- Certificate deck -->
+                    <div class="relative w-full mx-auto">
+                        <div id="cert-stage" class="relative w-full">
+                            <article
+                                class="cert-slide glass-surface rounded-xl p-4 sm:p-6 flex flex-col justify-between gap-3" inert>
+                                <div
+                                    class="relative flex-1 min-h-0 rounded-md overflow-hidden border border-light-outline-variant/40 bg-light-surface-container-lowest">
+                                    <img src="images/Coursera%20TJQOLYZ2GN75.webp" width="990" height="765"
+                                        alt="Meta Full-Stack Developer certificate"
+                                        class="w-full h-full object-contain">
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-title text-title-md text-light-on-surface text-balance">Meta
+                                            Full-Stack Developer Specialization</h3>
+                                        <p class="font-body text-body-sm text-light-on-surface-variant">10 Courses · Oct
+                                            18, 2025 · ID: TJQOLYZ2GN75</p>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span
+                                            class="px-3 py-1 rounded-full glass-btn text-light-primary font-label text-label-sm">Meta
+                                            · Coursera</span>
+                                        <button type="button" onclick="nextCertSlide()"
+                                            class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full glass-btn-primary text-light-on-surface font-bold font-label text-label-sm">
+                                            <span>Next</span>
+                                            <span class="material-symbols-outlined text-body-md"
+                                                aria-hidden="true">north_east</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article
+                                class="cert-slide glass-surface rounded-xl p-4 sm:p-6 flex flex-col justify-between gap-3" inert>
+                                <div
+                                    class="relative flex-1 min-h-0 rounded-md overflow-hidden border border-light-outline-variant/40 bg-light-surface-container-lowest">
+                                    <img src="images/Coursera%2B75WNDHSUGXHD.webp" width="990" height="765"
+                                        alt="Meta Back-End Developer certificate"
+                                        class="w-full h-full object-contain">
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-title text-title-md text-light-on-surface text-balance">Meta
+                                            Back-End Developer Professional Certificate</h3>
+                                        <p class="font-body text-body-sm text-light-on-surface-variant">9 Courses · Oct
+                                            4, 2025 · ID: 75WNDHSUGXHD</p>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span
+                                            class="px-3 py-1 rounded-full glass-btn text-light-primary font-label text-label-sm">Meta
+                                            · Coursera</span>
+                                        <button type="button" onclick="nextCertSlide()"
+                                            class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full glass-btn-primary text-light-on-surface font-bold font-label text-label-sm">
+                                            <span>Next</span>
+                                            <span class="material-symbols-outlined text-body-md"
+                                                aria-hidden="true">north_east</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article
+                                class="cert-slide glass-surface rounded-xl p-4 sm:p-6 flex flex-col justify-between gap-3" inert>
+                                <div
+                                    class="relative flex-1 min-h-0 rounded-md overflow-hidden border border-light-outline-variant/40 bg-light-surface-container-lowest">
+                                    <img src="images/Coursera%2BKO67TF5QPK5E.webp" width="990" height="765"
+                                        alt="Google Advanced Data Analytics certificate"
+                                        class="w-full h-full object-contain">
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-title text-title-md text-light-on-surface text-balance">Google
+                                            Advanced Data Analytics</h3>
+                                        <p class="font-body text-body-sm text-light-on-surface-variant">8 Courses · Oct
+                                            14, 2025 · ID: KO67TF5QPK5E</p>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span
+                                            class="px-3 py-1 rounded-full glass-btn text-light-primary font-label text-label-sm">Google
+                                            · Coursera</span>
+                                        <button type="button" onclick="nextCertSlide()"
+                                            class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full glass-btn-primary text-light-on-surface font-bold font-label text-label-sm">
+                                            <span>Next</span>
+                                            <span class="material-symbols-outlined text-body-md"
+                                                aria-hidden="true">arrow_forward</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article
+                                class="cert-slide glass-surface rounded-xl p-4 sm:p-6 flex flex-col justify-between gap-3" inert>
+                                <div
+                                    class="relative flex-1 min-h-0 rounded-md overflow-hidden border border-light-outline-variant/40 bg-light-surface-container-lowest">
+                                    <img src="images/Coursera%20N7BP6RYITK5N.webp" width="990" height="765"
+                                        alt="Microsoft Power BI Data Analyst certificate"
+                                        class="w-full h-full object-contain">
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-title text-title-md text-light-on-surface text-balance">Power BI Data Analyst</h3>
+                                        <p class="font-body text-body-sm text-light-on-surface-variant">Sept. 2026</p>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span
+                                            class="px-3 py-1 rounded-full glass-btn text-light-primary font-label text-label-sm">Microsoft</span>
+                                        <button type="button" onclick="nextCertSlide()"
+                                            class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full glass-btn-primary text-light-on-surface font-bold font-label text-label-sm">
+                                            <span>Next</span>
+                                            <span class="material-symbols-outlined text-body-md"
+                                                aria-hidden="true">arrow_forward</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article
+                                class="cert-slide glass-surface rounded-xl p-4 sm:p-6 flex flex-col justify-between gap-3" inert>
+                                <div
+                                    class="relative flex-1 min-h-0 rounded-md overflow-hidden border border-light-outline-variant/40 bg-light-surface-container-lowest">
+                                    <img src="images/DataEngineeringSkills.webp" width="990" height="765"
+                                        alt="Advance Your Data Engineering certificate"
+                                        class="w-full h-full object-contain">
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-title text-title-md text-light-on-surface text-balance">Advance Your Data Engineering</h3>
+                                        <p class="font-body text-body-sm text-light-on-surface-variant">2026</p>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span
+                                            class="px-3 py-1 rounded-full glass-btn text-light-primary font-label text-label-sm">LinkedIn Learning</span>
+                                        <button type="button" onclick="nextCertSlide()"
+                                            class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full glass-btn-primary text-light-on-surface font-bold font-label text-label-sm">
+                                            <span>Restart</span>
+                                            <span class="material-symbols-outlined text-body-md"
+                                                aria-hidden="true">replay</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: CONTACT -->
+        <section id="contact" class="reveal-section max-w-7xl mx-auto px-page-margin pt-8 pb-20">
+            <div class="liquid-glass-container rounded-xl p-8 md:p-14 flex flex-col items-start gap-6">
+                <span class="px-4 py-1.5 rounded-full glass-btn font-label text-label-md text-light-on-surface">
+                    Open for February 2027 · 6-Month PFE Internship
+                </span>
+                <h2 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface max-w-3xl">
+                    Let’s build scalable full-stack &amp; data systems together.
+                </h2>
+                <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
+                    Abdessamad Taibi · Final-Year Engineering Student (MGSI) at ENSAO · Full-Stack Developer &amp; Data
+                    Engineer.
+                </p>
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="mailto:taibiabdessamad2003@gmail.com"
+                        class="inline-flex items-center gap-2 max-w-full min-w-0 px-5 sm:px-6 py-3.5 rounded-full glass-btn-primary text-light-on-surface font-bold font-label text-label-md">
+                        <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">mail</span>
+                        <span class="truncate">taibiabdessamad2003@gmail.com</span>
+                    </a>
+                    <a href="tel:+212639170799"
+                        class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full glass-btn text-light-on-surface font-label text-label-md hover:text-light-primary">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">call</span>
+                        <span>+212 639 170 799</span>
+                    </a>
+                    <a href="https://github.com/Abdessamadtaibi" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full glass-btn text-light-on-surface font-label text-label-md">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">code</span>
+                        <span>GitHub: Abdessamadtaibi</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // 1. Dynamic Typing & Switching Hero Role Title
+        const ROLES = [
+            {
+                title: 'Full-Stack Developer',
+                summary: 'Final-year software engineering student at ENSAO with 2+ years building enterprise back-ends (Java/Spring Boot, Python/Django), modern React/Next.js & React Native apps, and end-to-end ELT lakehouse pipelines.'
+            },
+            {
+                title: 'Data Engineer',
+                summary: 'Specializing in end-to-end ELT pipelines (Airbyte, Dagster, dbt, PySpark, Airflow), cloud data warehouses (BigQuery, Snowflake), and containerized Apache Iceberg lakehouses with Power BI & ML.'
+            }
+        ];
+
+        const roleTextEl = document.getElementById('dynamic-role-text');
+        const roleSummaryEl = document.getElementById('dynamic-role-summary');
+        const btnFullStack = document.getElementById('btn-role-fullstack');
+        const btnData = document.getElementById('btn-role-data');
+        let currentRoleIdx = 0;
+        let typingTimer = null;
+
+        function updateRoleButtons(idx) {
+            if (idx === 0) {
+                btnFullStack.className = 'px-3 py-1 rounded-full font-label text-label-sm glass-btn-primary text-light-on-surface font-bold';
+                btnData.className = 'px-3 py-1 rounded-full font-label text-label-sm text-light-on-surface hover:text-light-primary';
+            } else {
+                btnData.className = 'px-3 py-1 rounded-full font-label text-label-sm glass-btn-primary text-light-on-surface font-bold';
+                btnFullStack.className = 'px-3 py-1 rounded-full font-label text-label-sm text-light-on-surface hover:text-light-primary';
+            }
+        }
+
+        function typeRoleTitle(targetText) {
+            clearInterval(typingTimer);
+            let charIdx = 0;
+            roleTextEl.textContent = '';
+            typingTimer = setInterval(() => {
+                charIdx++;
+                roleTextEl.textContent = targetText.slice(0, charIdx);
+                if (charIdx >= targetText.length) {
+                    clearInterval(typingTimer);
+                }
+            }, 42);
+        }
+
+        function setProfileRole(idx) {
+            currentRoleIdx = idx;
+            updateRoleButtons(idx);
+            typeRoleTitle(ROLES[idx].title);
+            roleSummaryEl.textContent = ROLES[idx].summary;
+        }
+
+        setInterval(() => {
+            if (scrollY > innerHeight || document.hidden) return;
+            const next = (currentRoleIdx + 1) % ROLES.length;
+            setProfileRole(next);
+        }, 7000);
+
+        // 2. Part-by-Part Vertical Scroll Reveal
+        const revealSections = Array.from(document.querySelectorAll('.reveal-section'));
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.remove('is-waiting');
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            revealSections.forEach(sec => {
+                const rect = sec.getBoundingClientRect();
+                if (rect.top > window.innerHeight * 0.95) {
+                    sec.classList.add('is-waiting');
+                } else {
+                    sec.classList.add('is-visible');
+                }
+                io.observe(sec);
+            });
+        }
+
+        // Skills by discipline
+        const SKILLS_DATA = [
+            // Row 1
+            { row: 1, name: 'Java', tag: 'Enterprise Back-End', projects: ['FlowPilates Studio App'], certs: ['ENSAO Engineering Core'], logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10"><path d="M8.85 17.5s-.92.53.65.72c1.9.22 2.87.19 4.96-.21 0 0 .55.34 1.32.64-4.7 2.01-10.63-.12-6.93-1.15z" fill="#5382A1"/><path d="M13.12 10.6c1.16 1.34-.3 2.54-.3 2.54s2.94-1.52 1.59-3.42c-1.26-1.77-2.23-2.65 3.01-5.68 0 0-8.22 2.05-4.3 6.56z" fill="#E76F00"/></svg>' },
+            { row: 1, name: 'Spring Boot', tag: 'REST APIs', projects: ['FlowPilates Studio App'], certs: ['ENSAO Engineering Core'], logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="#6DB33F"><path d="M12 2L3.34 7v10L12 22l8.66-5V7L12 2z"/></svg>' },
+            { row: 1, name: 'Python', tag: 'Core Language', projects: ['MediStat Clinical AI', 'UFootball Platform', 'Employee Turnover ML'], certs: ['Meta Full-Stack Developer', 'Meta Back-End Developer', 'Google Advanced Data Analytics'], logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10"><path fill="#3776AB" d="M11.9 2C7.4 2 7.7 3.9 7.7 3.9v2h4.3v.6H5.9S3 6.2 3 10.6s2.5 4.3 2.5 4.3h1.5v-2.1s-.1-2.5 2.5-2.5h4.2s2.4.1 2.4-2.3V4.3S16.5 2 11.9 2z"/><path fill="#FFD43B" d="M12.1 22c4.5 0 4.2-1.9 4.2-1.9v-2H12v-.6h6.1s2.9.3 2.9-4.1-2.5-4.3-2.5-4.3H17v2.1s.1 2.5-2.5 2.5h-4.2s-2.4-.1-2.4 2.3v3.7S7.5 22 12.1 22z"/></svg>' },
+            { row: 1, name: 'Django', tag: 'Back-End Framework', projects: ['UFootball League Platform', 'Taalim Blockly Platform'], certs: ['Meta Full-Stack Developer', 'Meta Back-End Developer'], logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="#092E20"><path d="M11.1 3h2.7v12.5c-1.4.3-2.4.4-3.5.4-3.3 0-5-1.5-5-4.3 0-2.7 1.8-4.5 4.6-4.5.4 0 .8 0 1.2.1V3z"/></svg>' },
+            { row: 1, name: 'React', tag: 'Front-End UI', projects: ['Taalim Blockly Platform'], certs: ['Meta Full-Stack Developer'], logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="none" stroke="#0EA5E9" stroke-width="1.5"><circle cx="12" cy="12" r="2" fill="#0EA5E9" stroke="none"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/></svg>' },
+            { row: 1, name: 'Next.js', tag: 'Full-Stack React', projects: ['MediStat Clinical Analytics'], certs: ['Meta Full-Stack Developer'], logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="#181C20"><path d="M12 2a10 10 0 1 0 6.7 17.4L9.2 7.5H7.8v9h1.4V9.6l8.3 10.6A10 10 0 0 0 12 2z"/></svg>' },
+            { row: 1, name: 'React Native', tag: 'Mobile Apps', projects: ['FlowPilates Studio App', 'UFootball League Platform'], certs: ['Meta Full-Stack Developer'], logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/reactnative/reactnative-original.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="none" stroke="#0369A1" stroke-width="1.5"><circle cx="12" cy="12" r="2" fill="#0369A1" stroke="none"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/></svg>' },
+            { row: 1, name: 'JavaScript', tag: 'Web Language', projects: ['MediStat Clinical Analytics', 'Taalim Blockly Platform'], certs: ['Meta Full-Stack Developer'], logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10"><rect x="3" y="3" width="18" height="18" rx="3" fill="#F7DF1E"/></svg>' },
+
+            // Row 2 (Opposite Direction)
+            { row: 2, name: 'dbt', tag: 'Data Modeling', projects: ['Big Star ELT Pipeline', 'KinetEco EVs Lakehouse'], certs: ['Advance Your Data Engineering'], logo: 'images/dbt.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="#FF694B"><path d="M12 10.2L17.4 4.8a1.8 1.8 0 0 1 2.5 2.5L14.5 12l5.4 4.7a1.8 1.8 0 0 1-2.5 2.5L12 13.8l-5.4 5.4a1.8 1.8 0 0 1-2.5-2.5L9.5 12 4.1 7.3a1.8 1.8 0 0 1 2.5-2.5L12 10.2z"/></svg>' },
+            { row: 2, name: 'Airflow', tag: 'Orchestration', projects: ['KinetEco EVs Lakehouse'], certs: ['Advance Your Data Engineering'], logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apacheairflow/apacheairflow-original.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="#017CEE"><circle cx="12" cy="12" r="8"/></svg>' },
+            { row: 2, name: 'PySpark', tag: 'Big Data Processing', projects: ['KinetEco EVs Lakehouse'], certs: ['Advance Your Data Engineering'], logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachespark/apachespark-original.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="#E25A1C"><path d="M12 2l2.4 6.2L21 9l-4.8 4.2 1.4 6.4L12 16.3 6.4 19.6l1.4-6.4L3 9l6.6-.8L12 2z"/></svg>' },
+            { row: 2, name: 'BigQuery', tag: 'Cloud Warehouse', projects: ['Big Star ELT Pipeline'], certs: ['Advance Your Data Engineering'], logo: 'https://cdn.simpleicons.org/googlebigquery/4285F4', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="#4285F4"><circle cx="10.5" cy="10.5" r="7.5"/></svg>' },
+            { row: 2, name: 'Snowflake', tag: 'Cloud Data', projects: ['Big Star ELT Pipeline'], certs: ['Advance Your Data Engineering'], logo: 'https://cdn.simpleicons.org/snowflake/29B5E8', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="none" stroke="#29B5E8" stroke-width="1.8"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg>' },
+            { row: 2, name: 'Apache Iceberg', tag: 'Lakehouse Tables', projects: ['KinetEco EVs Lakehouse'], certs: ['Advance Your Data Engineering'], logo: 'images/apacheiceberg.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="#0EA5E9"><path d="M12 3L4 12h16L12 3zm-7 11l3 7h8l3-7H5z"/></svg>' },
+            { row: 2, name: 'Dagster', tag: 'Asset Orchestrator', projects: ['Big Star ELT Pipeline'], certs: ['Advance Your Data Engineering'], logo: 'images/dagster.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="#4F46E5"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="9" y="14" width="6" height="6" rx="1.5"/></svg>' },
+            { row: 2, name: 'Airbyte', tag: 'ELT Ingestion', projects: ['Big Star ELT Pipeline'], certs: ['Advance Your Data Engineering'], logo: 'https://cdn.simpleicons.org/airbyte/615EFF', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="none" stroke="#615EFF" stroke-width="2"><path d="M5 16c0-5 3-9 7-9s7 4 7 9"/></svg>' },
+
+            // Row 3 (Same Direction as Row 1)
+            { row: 3, name: 'PostgreSQL', tag: 'Relational DB', projects: ['Big Star ELT Pipeline'], certs: ['Meta Back-End Developer'], logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="#336791"><circle cx="12" cy="12" r="8"/></svg>' },
+            { row: 3, name: 'MySQL', tag: 'Star Schema & OLTP', projects: ['MediStat Clinical AI', 'FlowPilates Studio App', 'UFootball Platform'], certs: ['Meta Back-End Developer', 'Meta Full-Stack Developer'], logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="none" stroke="#00758F" stroke-width="1.8"><path d="M4 16c2-5 5-9 10-9 3 0 5 1.8 6 4"/></svg>' },
+            { row: 3, name: 'Docker', tag: 'Containerization', projects: ['KinetEco EVs Lakehouse', 'Wazuh Log Monitoring'], certs: ['Advance Your Data Engineering'], logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="#2496ED"><rect x="4" y="8" width="16" height="8" rx="3"/></svg>' },
+            { row: 3, name: 'Power BI', tag: 'BI & DAX', projects: ['Big Star ELT Pipeline'], certs: ['Microsoft Power BI Data Analyst'], logo: 'https://cdn.simpleicons.org/powerbi/F2C811', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10"><rect x="4" y="13" width="3.5" height="7" rx="1" fill="#E6AD10"/><rect x="10.2" y="9" width="3.5" height="11" rx="1" fill="#F2C811"/><rect x="16.5" y="4" width="3.5" height="16" rx="1" fill="#D99B00"/></svg>' },
+            { row: 3, name: 'Tableau', tag: 'Visual Analytics', projects: ['Big Star ELT Pipeline'], certs: ['Google Advanced Data Analytics'], logo: 'images/tableau.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="none" stroke="#E97627" stroke-width="1.8"><path d="M12 3v6M9 6h6M12 15v6M9 18h6"/></svg>' },
+            { row: 3, name: 'scikit-learn', tag: 'Machine Learning', projects: ['Employee Turnover Prediction'], certs: ['Google Advanced Data Analytics'], logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10"><circle cx="9.5" cy="13.5" r="5.5" fill="#F7931E" opacity="0.88"/><circle cx="15.5" cy="9.5" r="4.2" fill="#3499CD" opacity="0.88"/></svg>' },
+            { row: 3, name: 'Git', tag: 'Version Control', projects: ['All Production & Academic Apps'], certs: ['Meta Full-Stack Developer', 'Meta Back-End Developer'], logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10" fill="#F05032"><path d="M21.6 11.2l-8.8-8.8a1.2 1.2 0 0 0-1.7 0L2.4 10.9a1.2 1.2 0 0 0 0 1.7l8.8 8.8a1.2 1.2 0 0 0 1.7 0l8.7-8.6a1.2 1.2 0 0 0 0-1.6z"/></svg>' },
+            { row: 3, name: 'Figma', tag: 'UI/UX Design', projects: ['FlowPilates Studio App', 'MediStat Clinical AI'], certs: ['Meta Full-Stack Developer'], logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg', svg: '<svg viewBox="0 0 24 24" class="w-10 h-10"><circle cx="12" cy="12" r="8" fill="#A259FF"/></svg>' }
+        ];
+
+        const inspectorIcon = document.getElementById('inspector-icon');
+        const inspectorTag = document.getElementById('inspector-tag');
+        const inspectorName = document.getElementById('inspector-name');
+        const inspectorProjects = document.getElementById('inspector-projects');
+        const inspectorCerts = document.getElementById('inspector-certs');
+
+        function renderSkillLogoImg(skill, sizeClass) {
+            return `<img src="${skill.logo}" alt="${skill.name}" class="${sizeClass} object-contain pointer-events-none" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><span style="display:none">${skill.svg}</span>`;
+        }
+
+        function updateInspector(skill) {
+            inspectorIcon.innerHTML = renderSkillLogoImg(skill, 'w-10 h-10');
+            inspectorTag.textContent = skill.tag;
+            inspectorName.textContent = skill.name;
+            inspectorProjects.innerHTML = skill.projects
+                .map(p => `<span class="px-3 py-1 rounded-full glass-btn text-light-on-surface font-label text-label-sm">${p}</span>`)
+                .join('');
+            inspectorCerts.innerHTML = skill.certs
+                .map(c => `<span class="px-3 py-1 rounded-full glass-btn text-light-on-surface font-label text-label-sm">${c}</span>`)
+                .join('');
+        }
+
+        const skillsSection = document.getElementById('skills');
+        const skillPanel = document.getElementById('skill-panel');
+        const skillGrid = document.getElementById('skill-grid');
+        const stackTitle = document.getElementById('stack-title');
+        const stacks = [
+            SKILLS_DATA.filter(skill => skill.row === 1 || ['PostgreSQL', 'MySQL', 'Docker', 'Git', 'Figma'].includes(skill.name)),
+            SKILLS_DATA.filter(skill => skill.row === 2 || ['Python', 'PostgreSQL', 'MySQL', 'Docker', 'Power BI', 'Tableau', 'scikit-learn', 'Git'].includes(skill.name))
+        ];
+        let currentStack = -1;
+        let pin = 96;
+        function updateSkills() {
+            const top = skillsSection.getBoundingClientRect().top + (innerWidth < 768 ? 18 : 48);
+            const stack = top < pin - skillsSection.lastElementChild.offsetHeight / 2 ? 1 : 0;
+            if (stack === currentStack) return;
+            currentStack = stack;
+            stackTitle.textContent = stack ? 'Data Engineering Tools' : 'Full-Stack Technologies';
+            skillGrid.replaceChildren(...stacks[stack].map(skill => {
+                const tile = document.createElement('button');
+                tile.type = 'button';
+                tile.className = 'skill-tile';
+                tile.setAttribute('aria-label', skill.name);
+                tile.innerHTML = renderSkillLogoImg(skill, 'object-contain') + skill.name;
+                for (const event of ['mouseenter', 'focus', 'click']) {
+                    tile.addEventListener(event, () => updateInspector(skill));
+                }
+                return tile;
+            }));
+            updateInspector(stacks[stack][0]);
+        }
+        const pageHeader = document.querySelector('body > header');
+        function panelTop(panel) {
+            const available = innerHeight - panel.offsetHeight;
+            if (innerWidth >= 768) return Math.min(96, available - 8);
+            const headerHeight = pageHeader.offsetHeight;
+            // Center panels below the header. Taller panels scroll until their bottom fits.
+            return Math.min((available + headerHeight) / 2, available - 12);
+        }
+
+        function sizeSkills() {
+            pin = panelTop(skillPanel);
+            skillPanel.style.setProperty('--pin', pin + 'px');
+            updateSkills();
+        }
+        const skillObserver = new ResizeObserver(sizeSkills);
+        skillObserver.observe(skillPanel);
+        skillObserver.observe(pageHeader);
+        window.addEventListener('resize', sizeSkills);
+        sizeSkills();
+
+        function projectNode(area, icon, label, name, detail = '', tags = []) {
+            return `<div class="flow-node node-${area}" style="grid-area: ${area}">
+                ${projectIcon(icon)}
+                <div><small>${label}</small><strong>${name}</strong></div>
+                ${detail ? `<p>${detail}</p>` : ''}
+                ${tags.length ? `<ul>${tags.map(tag => `<li>${tag}</li>`).join('')}</ul>` : ''}
+            </div>`;
+        }
+
+        function connector(area, direction = '') {
+            return `<span class="flow-link ${direction}" style="grid-area: ${area}" aria-hidden="true"></span>`;
+        }
+
+        const projectDiagrams = [
+            {
+                category: 'data',
+                title: 'Big Star — E-Commerce ELT & BI',
+                purpose: 'Track sales and customer activity from the store database to a Power BI dashboard.',
+                repo: 'big-star-data-engineering-project',
+                diagram: `
+                    <div class="flow-banner">${projectIcon('dagster.svg')}
+                        <div><strong>Dagster</strong> · Schedules Airbyte loads and dbt models.</div>
+                    </div>
+                    <div class="project-map store-map">
+                        ${projectNode('store', 'postgresql.svg', 'Store data', 'PostgreSQL', 'Orders, customers and products')}
+                        ${connector('extract', 'across')}
+                        ${projectNode('ingest', 'airbyte.svg', 'Ingestion', 'Airbyte', 'Loads new records into BigQuery')}
+                        ${connector('load')}
+                        ${projectNode('warehouse', 'bigquery.svg', 'Warehouse', 'BigQuery', 'Three layers of e-commerce data', ['Raw', 'Staging', 'Analytics'])}
+                        ${connector('transform', 'return')}
+                        ${connector('report')}
+                        ${projectNode('models', 'dbt.svg', 'Modeling', 'dbt', 'Cleans, models and tests the data')}
+                        ${projectNode('dashboard', 'powerbi.svg', 'Reporting', 'Power BI', 'Sales and performance metrics')}
+                    </div>`
+            },
+            {
+                category: 'data',
+                title: 'KinetEco EVs — Data Lakehouse',
+                purpose: 'Combine vehicle sales, charging sessions and reviews for analysis.',
+                repo: 'data_lakehouse',
+                diagram: `
+                    <div class="project-map lake-map">
+                        ${projectNode('scheduler', 'airflow.svg', 'Orchestration', 'Apache Airflow', 'Schedules jobs')}
+                        ${connector('schedule')}
+                        ${connector('trigger', 'across')}
+                        ${projectNode('spark', 'spark.svg', 'Ingest', 'PySpark', 'CSV and JSON records')}
+                        ${connector('write', 'across')}
+                        ${projectNode('lake', 'apacheiceberg.svg', 'Storage', 'Iceberg on MinIO', 'Raw to curated')}
+                        ${connector('read', 'across')}
+                        ${projectNode('query', 'dremio.svg', 'Query', 'Dremio', 'Lakehouse SQL')}
+                        ${projectNode('dbt', 'dbt.svg', 'Transform', 'dbt', 'SQL models')}
+                        ${connector('model', 'return')}
+                        ${connector('catalogue', 'return')}
+                        ${projectNode('versions', 'account_tree', 'Catalog', 'Nessie', 'Table branches')}
+                        ${connector('serve')}
+                        ${projectNode('bi', 'powerbi.svg', 'Visualize', 'Power BI', 'EV dashboards')}
+                    </div>`
+            },
+            {
+                category: 'fullstack data',
+                title: 'MediStat — Clinical Analytics & AI',
+                purpose: 'Explore clinical trends and ask questions alongside the dashboard.',
+                diagram: `
+                    <div class="project-map clinical-map">
+                        ${projectNode('records', 'clinical_notes', 'Data source', 'Clinical records')}
+                        ${connector('clean')}
+                        ${projectNode('pandas', 'Python', 'ETL', 'Python & pandas', 'Clean and load records')}
+                        ${connector('save')}
+                        ${projectNode('database', 'MySQL', 'Star schema', 'MySQL', 'Facts and dimensions')}
+                        ${connector('access', 'across')}
+                        ${projectNode('login', 'lock', 'Sign in', 'Google OAuth2')}
+                        ${connector('auth')}
+                        <div class="flow-node clinical-app">
+                            ${projectIcon('Next.js')}
+                            <div><small>Next.js application</small><strong>Clinical dashboard</strong></div>
+                            <div class="app-feature">${projectIcon('forum')}Embedded LLM assistant</div>
+                            <div class="app-feature">${projectIcon('storage')}Prisma queries</div>
+                        </div>
+                    </div>`
+            },
+            {
+                category: 'fullstack',
+                title: 'FlowPilates Studio App',
+                purpose: 'Book a Pilates session across two studios with shared scheduling.',
+                diagram: `
+                    <div class="project-map booking-map">
+                        <div class="flow-node booking-phone">
+                            ${projectIcon('React')}
+                            <div><small>React Native</small><strong>Book a session</strong></div>
+                            <ol>
+                                <li>Choose a studio</li>
+                                <li>Pick a session</li>
+                                <li>Request a time</li>
+                            </ol>
+                        </div>
+                        ${connector('request', 'across return')}
+                        ${projectNode('rooms', 'meeting_room', 'Location', 'Studio rooms')}
+                        ${projectNode('coach', 'calendar_month', 'Staff', 'Coach schedules')}
+                        ${connector('roomTime', 'room-link')}
+                        ${connector('coachTime')}
+                        ${projectNode('booking', 'Spring Boot', 'Spring Boot REST API', 'Scheduling', 'Matches the request to room and coach schedules')}
+                        ${connector('confirm')}
+                        ${projectNode('appointment', 'event_available', 'Booking', 'Studio appointment')}
+                    </div>`
+            },
+            {
+                category: 'fullstack',
+                title: 'UFootball League Platform',
+                purpose: 'Follow live fixtures and manage clubs, teams and coaches across the league.',
+                diagram: `
+                    <div class="project-map league-map">
+                        ${projectNode('teams', 'groups', 'Teams', '60+', 'Clubs and coaches')}
+                        ${projectNode('tournaments', 'emoji_events', 'Tournaments', '7', 'Competition schedules')}
+                        ${connector('roster')}
+                        ${connector('fixtures')}
+                        ${projectNode('league', 'Django', 'Django REST API', 'League management', 'Team records and match fixtures')}
+                        ${connector('publish', 'publish-link')}
+                        <div class="flow-node match-day">
+                            ${projectIcon('sports_soccer')}
+                            <div><small>Match day</small><strong>Live fixtures</strong></div>
+                            <div class="fixture-pair" aria-hidden="true">
+                                ${projectIcon('shield')} vs ${projectIcon('shield')}
+                            </div>
+                            <div class="app-feature">${projectIcon('React')}React Native</div>
+                        </div>
+                    </div>`
+            },
+            {
+                category: 'data',
+                title: 'Employee Turnover Prediction',
+                purpose: 'Compare three classifiers to estimate the likelihood of an employee leaving.',
+                diagram: `
+                    <div class="project-map turnover-map">
+                        ${projectNode('features', 'query_stats', 'Google ML capstone', 'Employee data', 'Explore turnover patterns and engineer predictors')}
+                        ${connector('trainA')}
+                        ${connector('trainB')}
+                        ${connector('trainC')}
+                        ${projectNode('baseline', 'show_chart', 'Baseline', 'Logistic regression', 'Linear model')}
+                        ${projectNode('forest', 'forest', 'Bagging', 'Random Forest', 'Averages trees')}
+                        ${projectNode('boost', 'trending_up', 'Boosting', 'XGBoost', 'Builds trees in sequence')}
+                        ${connector('scoreA')}
+                        ${connector('scoreB')}
+                        ${connector('scoreC')}
+                        ${projectNode('validation', 'scikit-learn', 'Model comparison', 'GridSearchCV', 'Tune parameters and compare scores with k-fold cross-validation')}
+                    </div>`
+            }
+        ];
+
+        function projectIcon(key) {
+            const skill = SKILLS_DATA.find(item => item.name === key);
+            const src = skill?.logo || (key.endsWith('.svg') ? 'images/' + key : '');
+            const icon = src
+                ? `<img src="${src}" alt="" draggable="false">`
+                : `<span class="material-symbols-outlined">${key}</span>`;
+            return `<span class="flow-icon" aria-hidden="true">${icon}</span>`;
+        }
+
+        function buildProjectCard(project) {
+            const card = document.createElement('article');
+            card.className = 'project-card glass-surface flex flex-col';
+            card.dataset.category = project.category;
+            card.inert = true;
+            const repo = project.repo ? `<a href="https://github.com/Abdessamadtaibi/${project.repo}"
+                class="glass-btn" target="_blank" rel="noopener noreferrer">
+                <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>GitHub</a>` : '';
+            card.innerHTML = `
+                <div>
+                    <h3 class="font-display">${project.title}</h3>
+                    <p class="project-purpose">${project.purpose}</p>
+                </div>
+                ${project.diagram}
+                <footer class="project-actions">
+                    <span data-project-number></span>
+                    ${repo}
+                    <button type="button" class="glass-btn-primary">
+                        <span>Next project</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                    </button>
+                </footer>`;
+            card.querySelector('button').addEventListener('click', () => window.nextProjectCard());
+            return card;
+        }
+
+        const projectStage = document.getElementById('project-deck-stage');
+        const allProjectCards = projectDiagrams.map(buildProjectCard);
+        projectStage.replaceChildren(...allProjectCards);
+        const projectSection = document.getElementById('projects');
+        new IntersectionObserver(([entry]) => {
+            projectSection.classList.toggle('in-view', entry.isIntersecting);
+        }).observe(projectStage);
+        const projectTrack = document.getElementById('project-scroll-track');
+        let visibleProjectCards = [...allProjectCards];
+        let activeProjectIdx = 0;
+
+        function showProjectCard(idx) {
+            if (!visibleProjectCards.length) return;
+            const clamped = Math.max(0, Math.min(visibleProjectCards.length - 1, idx));
+            activeProjectIdx = clamped;
+
+            visibleProjectCards.forEach((card, i) => {
+                card.style.display = 'flex';
+                card.inert = i !== activeProjectIdx;
+                const number = card.querySelector('[data-project-number]');
+                if (number) number.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(visibleProjectCards.length).padStart(2, '0');
+            });
+
+            const nextLabel = visibleProjectCards[activeProjectIdx].querySelector('button span');
+            nextLabel.textContent = activeProjectIdx === visibleProjectCards.length - 1 ? 'Restart' : 'Next project';
+        }
+
+        function sizeDeck(track, count) {
+            const panel = track.firstElementChild;
+            const top = panelTop(panel);
+            track.style.setProperty('--deck-top', top + 'px');
+            track.style.setProperty('--steps', count);
+        }
+
+        function deckRange(track) {
+            const rect = track.getBoundingClientRect();
+            const top = parseFloat(track.style.getPropertyValue('--deck-top'));
+            return {
+                start: scrollY + rect.top - top,
+                distance: rect.height - track.firstElementChild.offsetHeight
+            };
+        }
+
+        function deckIndex(track, count) {
+            const { start, distance } = deckRange(track);
+            if (distance <= 0) return 0;
+            const progress = Math.max(0, (scrollY - start) / distance);
+            return Math.min(count - 1, Math.floor(progress * count));
+        }
+
+        function updateProjectFromScroll() {
+            if (!projectTrack || !visibleProjectCards.length) return;
+            const idx = deckIndex(projectTrack, visibleProjectCards.length);
+            if (idx !== activeProjectIdx) {
+                showProjectCard(idx);
+            }
+        }
+
+
+        document.querySelectorAll('.project-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.projectFilter;
+                document.querySelectorAll('.project-filter-btn').forEach(b => {
+                    b.className = 'project-filter-btn px-4 py-2 rounded-full glass-btn text-light-on-surface font-label text-label-md hover:text-light-primary';
+                });
+                btn.className = 'project-filter-btn px-4 py-2 rounded-full glass-btn-primary text-light-on-surface font-bold font-label text-label-md';
+
+                visibleProjectCards = [];
+                allProjectCards.forEach(card => {
+                    const match = filter === 'all' || card.dataset.category.includes(filter);
+                    if (match) {
+                        visibleProjectCards.push(card);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                sizeDeck(projectTrack, visibleProjectCards.length);
+                showProjectCard(0);
+                const { start } = deckRange(projectTrack);
+                if (scrollY > start) window.scrollTo({ top: start, behavior: 'instant' });
+            });
+        });
+
+        showProjectCard(0);
+
+        // 5. Scroll-Driven Stacked Certificate Deck (Bottom-Left Stack -> Lift Up-Right Exit)
+        const certSlides = Array.from(document.querySelectorAll('.cert-slide'));
+        const certCounter = document.getElementById('cert-counter');
+        const certTrack = document.getElementById('cert-scroll-track');
+        let activeCertIdx = 0;
+
+        function showCertSlide(idx) {
+            const clamped = Math.max(0, Math.min(certSlides.length - 1, idx));
+            activeCertIdx = clamped;
+
+            certSlides.forEach((slide, i) => {
+                slide.inert = i !== activeCertIdx;
+            });
+
+            if (certCounter) certCounter.textContent = `${activeCertIdx + 1} / ${certSlides.length}`;
+        }
+
+        window.nextCertSlide = function () {
+            showCertSlide((activeCertIdx + 1) % certSlides.length);
+        };
+
+        function updateCertFromScroll() {
+            if (!certTrack) return;
+            const idx = deckIndex(certTrack, certSlides.length);
+            if (idx !== activeCertIdx) {
+                showCertSlide(idx);
+            }
+        }
+
+        showCertSlide(0);
+        function sizeDecks() {
+            sizeDeck(projectTrack, visibleProjectCards.length);
+            sizeDeck(certTrack, certSlides.length);
+        }
+        const deckObserver = new ResizeObserver(sizeDecks);
+        deckObserver.observe(pageHeader);
+        deckObserver.observe(projectTrack.firstElementChild);
+        deckObserver.observe(certTrack.firstElementChild);
+        window.addEventListener('resize', sizeDecks);
+        sizeDecks();
+    </script>
+
+
+    <script>
+        (() => {
+            // fluted wave: narrow slats following an S-curve, drawn once
+            const W = 1280, H = 900, n = 64, w = W / n, c = document.createElement('canvas'); c.width = W; c.height = H;
+            const g = c.getContext('2d'), S = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x) };
+            const stops = [[0, [244, 190, 224]], [.2, [236, 190, 228]], [.4, [100, 205, 245]], [.52, [92, 130, 245]], [.68, [135, 110, 242]], [1, [222, 165, 220]]];
+            const col = t => { let k = 1; while (t > stops[k][0]) k++; const [a, p] = stops[k - 1], [b, q] = stops[k], f = (t - a) / (b - a); return p.map((v, i) => Math.round(v + (q[i] - v) * f)) };
+            for (let s = 0; s < n; s++)for (let x = 0; x < w; x += 2) {
+                const u = x / w, t = (s + .15 + .7 * u) / n, top = H * (.48 - .30 * S(.22, .62, t)), bot = H * (.94 - .46 * S(.40, .68, t));
+                const m = col(t).join(), a = (.45 + .55 * u) * (.45 + .55 * S(0, .45, t) * (1 - .5 * S(.75, 1, t)));
+                const y0 = top - H * .08, l = g.createLinearGradient(0, y0, 0, bot), at = v => Math.min(.98, Math.max(.02, (v - y0) / (bot - y0)));
+                l.addColorStop(0, 'rgba(240,170,200,0)'); l.addColorStop(at(top), `rgba(236,160,195,${a * .9})`);
+                l.addColorStop(Math.min(.99, at(top + H * .09)), `rgba(${m},${a})`); l.addColorStop(1, `rgba(${m},0)`);
+                g.fillStyle = l; g.fillRect(s * w + x, y0, 2, bot - y0);
+            }
+            document.documentElement.style.setProperty('--wave', `url(${c.toDataURL()})`);
+            const wave = document.querySelector('.page-wave');
+            const motion = matchMedia('(prefers-reduced-motion: reduce)');
+            let pending = false;
+            function positionWave() {
+                pending = false;
+                updateSkills();
+                updateProjectFromScroll();
+                updateCertFromScroll();
+                const distance = document.documentElement.scrollHeight - innerHeight;
+                const progress = motion.matches || distance <= 0 ? 0 : Math.min(1, Math.max(0, scrollY / distance));
+                const x = -38 * Math.cos(progress * Math.PI * 1.5);
+                wave.style.setProperty('--wave-x', x + '%');
+                wave.style.setProperty('--wave-y', (progress * 34) + '%');
+            }
+            function queueWave() {
+                if (!pending) {
+                    pending = true;
+                    requestAnimationFrame(positionWave);
+                }
+            }
+            addEventListener('scroll', queueWave, { passive: true });
+            addEventListener('resize', queueWave);
+            motion.addEventListener('change', queueWave);
+            positionWave();
+
+            // swipe: touch, mouse drag and trackpad
+            function deck(stage, track, cards, index, show) {
+                const go = i => {
+                    const len = cards().length; i = (i + len) % len; show(i);
+                    const { start, distance } = deckRange(track);
+                    window.scrollTo({ top: start + (i + 0.5) * distance / len, behavior: 'instant' });
+                };
+                let pointer = null, x0, y0, dx, card, base, frame;
+                stage.addEventListener('pointerdown', e => {
+                    if (!e.isPrimary || e.button || e.target.closest('button, a')) return;
+                    pointer = e.pointerId;
+                    x0 = e.clientX;
+                    y0 = e.clientY;
+                    dx = 0;
+                });
+                stage.addEventListener('pointermove', e => {
+                    if (pointer !== e.pointerId) return;
+                    const horizontal = e.clientX - x0;
+                    const vertical = e.clientY - y0;
+                    if (!card) {
+                        if (Math.max(Math.abs(horizontal), Math.abs(vertical)) < 8) return;
+                        if (Math.abs(horizontal) < 1.5 * Math.abs(vertical)) {
+                            pointer = null;
+                            return;
+                        }
+                        card = cards()[index()];
+                        if (!card) return;
+                        base = card.style.transform;
+                        card.classList.add('dragging');
+                        stage.setPointerCapture(pointer);
+                    }
+                    dx = horizontal;
+                    cancelAnimationFrame(frame);
+                    frame = requestAnimationFrame(() => {
+                        card.style.transform = `translate3d(${dx}px,0,0) rotate(${dx / 45}deg)`;
+                    });
+                });
+                function finishDrag(e) {
+                    if (pointer !== e.pointerId) return;
+                    pointer = null;
+                    if (!card) return;
+                    cancelAnimationFrame(frame);
+                    card.classList.remove('dragging');
+                    card.style.transform = base;
+                    card = null;
+                    if (e.type === 'pointerup' && Math.abs(dx) > 60) {
+                        go(index() + (dx < 0 ? 1 : -1));
+                    }
+                }
+                stage.addEventListener('pointerup', finishDrag);
+                stage.addEventListener('pointercancel', finishDrag);
+                stage.addEventListener('lostpointercapture', finishDrag);
+                let sum = 0, locked = false, idle;
+                stage.addEventListener('wheel', e => {
+                    if (e.ctrlKey || Math.abs(e.deltaX) <= 2 * Math.abs(e.deltaY)) return; e.preventDefault();
+                    clearTimeout(idle); idle = setTimeout(() => { sum = 0; locked = false }, 180);
+                    if (locked) return; sum += e.deltaX;
+                    if (Math.abs(sum) > 50) { go(index() + (sum > 0 ? 1 : -1)); locked = true }
+                }, { passive: false });
+                return go;
+            }
+            const p = deck(projectStage, projectTrack, () => visibleProjectCards, () => activeProjectIdx, showProjectCard);
+            const k = deck(document.getElementById('cert-stage'), certTrack, () => certSlides, () => activeCertIdx, showCertSlide);
+            window.nextProjectCard = () => p(activeProjectIdx + 1);
+            window.nextCertSlide = () => k(activeCertIdx + 1);
+        })();
+    </script>
+</body>
+
+</html>
